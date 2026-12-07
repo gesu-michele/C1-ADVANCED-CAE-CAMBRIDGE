@@ -1,0 +1,3749 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#193D34">
+
+<title>C1 Advanced | JM ELT Solutions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* ==================================================
+   JM ELT SOLUTIONS
+   C1 ADVANCED PRACTICE HUB
+   Author: Dr. Jesús Miguel Lima E.
+   ================================================== */
+
+:root {
+    --forest: #193D34;
+    --forest-dark: #102D26;
+    --forest-light: #376B59;
+    --sage: #83A694;
+    --mint: #E5EFE8;
+    --mint-light: #F0F5F1;
+    --ivory: #FAF9F6;
+    --white: #FFFFFF;
+    --gold: #E6B968;
+    --gold-light: #F9F0DC;
+    --text: #192B25;
+    --muted: #6B7D74;
+    --border: #E0E7E1;
+    --success: #22845C;
+    --danger: #BA4848;
+    --shadow: 0 12px 40px rgba(25,61,52,.07);
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, input, a {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Manrope', sans-serif;
+}
+
+::selection {
+    background: var(--gold-light);
+    color: var(--forest);
+}
+
+.icon {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--forest-light);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ==================================================
+   HEADER
+   ================================================== */
+
+.header {
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(18px);
+}
+
+.header-inner {
+    max-width: 1440px;
+    margin: auto;
+    padding: 17px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-logo {
+    width: 52px;
+    height: 52px;
+    padding: 5px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: var(--mint-light);
+}
+
+.brand-name {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.7px;
+    color: var(--forest);
+}
+
+.brand-subtitle {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.cambridge-logo {
+    width: 108px;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+.header-divider {
+    width: 1px;
+    height: 36px;
+    background: var(--border);
+}
+
+.level-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+}
+
+/* ==================================================
+   MAIN LAYOUT
+   ================================================== */
+
+.main {
+    width: 100%;
+    max-width: 1440px;
+    padding: 45px 5% 65px;
+    margin: auto;
+    flex: 1;
+}
+
+.screen {
+    display: none;
+    animation: enter .4s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================================================
+   BUTTONS
+   ================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    border-radius: 11px;
+    padding: 14px 20px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.btn-primary {
+    background: var(--forest);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--forest-light);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(25,61,52,.13);
+}
+
+.btn-secondary {
+    border-color: var(--border);
+    background: white;
+    color: var(--forest);
+}
+
+.btn-secondary:hover {
+    background: var(--mint-light);
+    border-color: var(--sage);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn .icon {
+    width: 17px;
+    height: 17px;
+}
+
+/* ==================================================
+   WELCOME HERO
+   ================================================== */
+
+.welcome-grid {
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    gap: 24px;
+}
+
+.hero {
+    background:
+        radial-gradient(circle at 90% 10%,
+        #E0ECE1 0%, transparent 45%),
+        var(--mint-light);
+
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    min-height: 550px;
+    overflow: hidden;
+    padding: 43px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5.8vw, 82px);
+    letter-spacing: -4px;
+    line-height: 1.04;
+    font-weight: 800;
+    color: var(--forest);
+    margin: 18px 0;
+}
+
+.hero h1 span {
+    color: var(--forest-light);
+    display: block;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 470px;
+    color: #62766B;
+}
+
+.hero-art {
+    width: 100%;
+    max-width: 530px;
+    margin: 25px auto -15px;
+    display: block;
+}
+
+.hero-bottom {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+}
+
+.feature-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--forest);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid #D7E3D9;
+}
+
+.feature-chip .icon {
+    width: 15px;
+    height: 15px;
+}
+
+/* ==================================================
+   REGISTRATION
+   ================================================== */
+
+.registration {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.registration::before {
+    content: '';
+    width: 85px;
+    height: 5px;
+    background: var(--gold);
+    position: absolute;
+    top: 0;
+    left: 38px;
+    border-radius: 0 0 6px 6px;
+}
+
+.icon-tile {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: var(--mint);
+    color: var(--forest);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.icon-tile .icon {
+    width: 25px;
+    height: 25px;
+}
+
+.registration h2 {
+    font-size: 31px;
+    letter-spacing: -1.3px;
+    margin: 12px 0 10px;
+    color: var(--forest);
+}
+
+.registration-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--forest);
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #DDE4DE;
+    border-radius: 11px;
+    background: #FCFDFC;
+    padding: 0 13px;
+    transition: .2s;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--forest-light);
+    box-shadow: 0 0 0 3px var(--mint);
+}
+
+.input-wrapper .icon {
+    width: 17px;
+    height: 17px;
+    color: var(--sage);
+}
+
+.input-wrapper input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 14px 0;
+    outline: none;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.input-wrapper input::placeholder {
+    color: #A1AEA6;
+}
+
+.form-error {
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.privacy-note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+    font-size: 10.5px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.privacy-note .icon {
+    width: 13px;
+    height: 13px;
+    margin-top: 2px;
+}
+
+/* ==================================================
+   FEATURE STRIP
+   ================================================== */
+
+.feature-strip {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    margin-top: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+}
+
+.feature-item {
+    padding: 6px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-right: 1px solid var(--border);
+}
+
+.feature-item:last-child {
+    border-right: none;
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    background: var(--mint-light);
+    color: var(--forest-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.feature-value {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--forest);
+}
+
+.feature-label {
+    font-size: 11px;
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+/* ==================================================
+   INSTRUCTOR
+   ================================================== */
+
+.instructor {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 28px;
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.instructor-photo {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    outline: 1px solid var(--sage);
+}
+
+.instructor-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--forest);
+    margin: 5px 0;
+}
+
+.instructor-role {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.instructor-seal {
+    margin-left: auto;
+    color: var(--forest-light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructor-seal .icon {
+    width: 33px;
+    height: 33px;
+}
+
+/* ==================================================
+   NAVIGATION / BREADCRUMBS
+   ================================================== */
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 26px;
+}
+
+.breadcrumb button {
+    background: none;
+    border: none;
+    color: var(--forest-light);
+    font-weight: 600;
+}
+
+.breadcrumb .icon {
+    width: 13px;
+    height: 13px;
+}
+
+.breadcrumb strong {
+    color: var(--forest);
+}
+
+/* ==================================================
+   PRACTICE HUB
+   ================================================== */
+
+.hub-banner {
+    background: var(--forest);
+    color: white;
+    border-radius: 25px;
+    padding: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    gap: 24px;
+}
+
+.hub-banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hub-banner .eyebrow {
+    color: #B8D5C5;
+}
+
+.hub-banner h1 {
+    font-size: clamp(28px,4vw,46px);
+    letter-spacing: -1.8px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.hub-banner p {
+    color: #C0D5CA;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.hub-pattern {
+    position: absolute;
+    width: 360px;
+    right: -25px;
+    top: -90px;
+    opacity: .5;
+    pointer-events: none;
+}
+
+.hub-avatar {
+    position: relative;
+    z-index: 2;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border: 1px solid #719989;
+    background: rgba(255,255,255,.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    color: #D9E8DC;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin: 25px 0 38px;
+}
+
+.metric-card {
+    border: 1px solid var(--border);
+    background: white;
+    border-radius: 17px;
+    padding: 21px;
+}
+
+.metric-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--forest-light);
+    margin-bottom: 17px;
+}
+
+.metric-top .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.metric-value {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--forest);
+    letter-spacing: -.8px;
+}
+
+.metric-sub {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 15px;
+    margin: 30px 0 20px;
+}
+
+.section-heading h2 {
+    color: var(--forest);
+    font-size: 25px;
+    letter-spacing: -.8px;
+}
+
+.section-heading p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.course-card {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.course-content {
+    padding: 35px;
+}
+
+.course-content h2 {
+    font-size: clamp(25px,3vw,35px);
+    color: var(--forest);
+    letter-spacing: -1.3px;
+    margin: 16px 0 13px;
+}
+
+.course-content p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 550px;
+}
+
+.course-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 21px 0 25px;
+}
+
+.course-spec {
+    color: var(--forest);
+    background: var(--mint-light);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 7px 11px;
+}
+
+.course-art {
+    background: var(--mint-light);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    min-height: 270px;
+    overflow: hidden;
+}
+
+.course-art svg {
+    width: 100%;
+    max-width: 340px;
+}
+
+.account-actions {
+    margin-top: 23px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ==================================================
+   MOCK LIBRARY
+   ================================================== */
+
+.library-banner {
+    background: var(--mint-light);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 24px;
+    overflow: hidden;
+}
+
+.library-banner h1 {
+    font-size: clamp(29px,4vw,42px);
+    color: var(--forest);
+    letter-spacing: -1.5px;
+    margin: 12px 0;
+}
+
+.library-banner p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.progress-ring {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+}
+
+.progress-ring svg {
+    width: 112px;
+    height: 112px;
+    transform: rotate(-90deg);
+}
+
+.ring-value {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--forest);
+}
+
+.ring-value strong {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.ring-value span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.library-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gold-light);
+    border: 1px solid #EEE3CC;
+    border-radius: 12px;
+    margin: 20px 0;
+    padding: 15px 18px;
+    color: #80622D;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.library-info .icon {
+    width: 19px;
+    height: 19px;
+}
+
+.mock-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.mock-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    position: relative;
+    overflow: hidden;
+    transition: .2s ease;
+}
+
+.mock-card.available:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--sage);
+}
+
+.mock-card.available::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: var(--forest-light);
+}
+
+.mock-card.locked {
+    background: #F8F9F7;
+}
+
+.mock-card.completed::before {
+    background: var(--success);
+}
+
+.mock-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mock-number {
+    width: 59px;
+    height: 59px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: var(--mint);
+    color: var(--forest);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.locked .mock-number {
+    background: #EDEFEA;
+    color: #89968D;
+}
+
+.mock-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.mock-name h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--forest);
+    margin-bottom: 5px;
+}
+
+.mock-name p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.mock-lock {
+    color: #99A69D;
+    padding: 10px;
+    border-radius: 50%;
+    border: 1px solid #E2E7E1;
+    display: flex;
+}
+
+.mock-lock .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.mock-details {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: 18px;
+}
+
+.mock-detail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.mock-detail .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.mock-action {
+    margin-top: 18px;
+}
+
+.locked-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    width: 100%;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid #E1E6DF;
+    border-radius: 9px;
+    background: #EFF2ED;
+    color: #89968D;
+}
+
+.locked-button .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.mock-status {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--success);
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.mock-progress {
+    margin-top: 15px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 5px;
+    background: #E8EEE8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: var(--forest-light);
+    height: 100%;
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+.progress-caption {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* ==================================================
+   EXAM STRUCTURE
+   ================================================== */
+
+.structure-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    margin-top: 30px;
+}
+
+.structure-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.structure-header .feature-icon {
+    background: var(--gold-light);
+    color: #94713A;
+}
+
+.structure-header h3 {
+    color: var(--forest);
+    font-size: 19px;
+}
+
+.structure-header p {
+    font-size: 11px;
+    margin-top: 4px;
+    color: var(--muted);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.structure-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 440px;
+}
+
+.structure-table th {
+    background: var(--mint-light);
+    color: var(--forest);
+    padding: 13px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    text-align: left;
+}
+
+.structure-table th:first-child {
+    border-radius: 7px 0 0 7px;
+}
+
+.structure-table th:last-child {
+    border-radius: 0 7px 7px 0;
+}
+
+.structure-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #EDF0EC;
+    color: #52665B;
+}
+
+.structure-table td:first-child {
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.structure-table th:nth-child(n+3),
+.structure-table td:nth-child(n+3) {
+    text-align: center;
+}
+
+.structure-table tfoot td {
+    background: var(--mint-light);
+    font-weight: 700;
+    color: var(--forest);
+    border-bottom: none;
+}
+
+.table-part {
+    background: var(--mint);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 7px;
+    color: var(--forest);
+}
+
+/* ==================================================
+   FEEDBACK INFORMATION
+   ================================================== */
+
+.feedback-strip {
+    margin-top: 25px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: white;
+}
+
+.feedback-strip h3 {
+    font-size: 17px;
+    color: var(--forest);
+    margin-bottom: 17px;
+}
+
+.feedback-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.feedback-item {
+    border: 1px solid var(--border);
+    padding: 17px;
+    border-radius: 12px;
+}
+
+.feedback-item .icon {
+    margin-bottom: 10px;
+    width: 24px;
+    height: 24px;
+}
+
+.feedback-item h4 {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.feedback-item p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.feedback-correct {
+    color: var(--success);
+    background: #F5FAF6;
+}
+
+.feedback-incorrect {
+    color: var(--danger);
+    background: #FFF8F7;
+}
+
+.feedback-partial {
+    color: #A47A34;
+    background: #FFFBF2;
+}
+
+/* ==================================================
+   FOOTER
+   ================================================== */
+
+.footer {
+    background: white;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+}
+
+.footer-inner {
+    max-width: 1440px;
+    margin: auto;
+    padding: 28px 5%;
+}
+
+.footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.footer-brand {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    color: var(--forest);
+    font-size: 15px;
+}
+
+.footer-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.footer-author {
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 19px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* ==================================================
+   STORAGE NOTICE
+   ================================================== */
+
+.storage-warning {
+    padding: 12px 5%;
+    background: var(--gold-light);
+    color: #80622D;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* ==================================================
+   RESPONSIVE
+   ================================================== */
+
+@media(max-width:1050px) {
+
+    .welcome-grid {
+        grid-template-columns: 1.1fr .9fr;
+    }
+
+    .hero {
+        padding: 30px;
+    }
+
+    .registration {
+        padding: 28px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .feature-strip {
+        grid-template-columns: repeat(2,1fr);
+        gap: 22px;
+    }
+
+    .feature-item:nth-child(2) {
+        border: none;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:760px) {
+
+    .header-inner {
+        padding: 13px 5%;
+    }
+
+    .brand-logo {
+        width: 43px;
+        height: 43px;
+    }
+
+    .brand-name {
+        font-size: 17px;
+    }
+
+    .brand-subtitle {
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+
+    .cambridge-logo,
+    .header-divider {
+        display: none;
+    }
+
+    .level-tag {
+        font-size: 10px;
+        padding: 7px 9px;
+    }
+
+    .main {
+        padding-top: 25px;
+    }
+
+    .welcome-grid,
+    .course-card,
+    .mock-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 28px;
+    }
+
+    .hero h1 {
+        font-size: 49px;
+    }
+
+    .hero-art {
+        max-width: 390px;
+    }
+
+    .registration {
+        padding: 30px 24px;
+    }
+
+    .feature-strip {
+        padding: 19px 10px;
+        gap: 20px 5px;
+    }
+
+    .feature-item {
+        gap: 9px;
+        padding: 5px 8px;
+    }
+
+    .feature-value {
+        font-size: 17px;
+    }
+
+    .feature-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .instructor {
+        padding: 20px;
+        gap: 14px;
+    }
+
+    .instructor-photo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .instructor-name {
+        font-size: 15px;
+    }
+
+    .instructor-seal {
+        display: none;
+    }
+
+    .hub-banner {
+        padding: 25px;
+    }
+
+    .hub-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+    }
+
+    .metric-card {
+        padding: 17px;
+    }
+
+    .metric-value {
+        font-size: 23px;
+    }
+
+    .course-content {
+        padding: 25px;
+    }
+
+    .course-art {
+        min-height: 190px;
+    }
+
+    .course-art svg {
+        max-width: 250px;
+    }
+
+    .library-banner {
+        padding: 24px;
+    }
+
+    .progress-ring,
+    .progress-ring svg {
+        width: 82px;
+        height: 82px;
+    }
+
+    .ring-value strong {
+        font-size: 19px;
+    }
+
+    .feedback-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-author {
+        text-align: left;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ==================================================
+     SVG VECTOR ICON LIBRARY
+     ================================================== -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     style="position:absolute;width:0;height:0;overflow:hidden"
+     aria-hidden="true">
+
+    <symbol id="i-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="4"/>
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+    </symbol>
+
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6"/>
+    </symbol>
+
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+        <path d="m9 5 7 7-7 7"/>
+    </symbol>
+
+    <symbol id="i-back" viewBox="0 0 24 24">
+        <path d="M20 12H5m6-6-6 6 6 6"/>
+    </symbol>
+
+    <symbol id="i-book" viewBox="0 0 24 24">
+        <path d="M12 6c-3-3-7-3-10-2v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/>
+    </symbol>
+
+    <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 7v5l4 2"/>
+    </symbol>
+
+    <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6"/>
+    </symbol>
+
+    <symbol id="i-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m8 12 3 3 5-6"/>
+    </symbol>
+
+    <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2"/>
+        <path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2"/>
+    </symbol>
+
+    <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6Z"/>
+        <path d="m8 12 3 3 5-6"/>
+    </symbol>
+
+    <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" rx="1"/>
+        <rect x="14" y="3" width="7" height="7" rx="1"/>
+        <rect x="3" y="14" width="7" height="7" rx="1"/>
+        <rect x="14" y="14" width="7" height="7" rx="1"/>
+    </symbol>
+
+    <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/>
+    </symbol>
+
+    <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="5"/>
+        <circle cx="12" cy="12" r="1"/>
+    </symbol>
+
+    <symbol id="i-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="6"/>
+        <path d="m8 13-2 9 6-3 6 3-2-9"/>
+    </symbol>
+
+    <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M5 3h9l5 5v13H5ZM14 3v6h5M8 13h8m-8 4h8"/>
+    </symbol>
+
+    <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="m14 5 5 5M4 20l5-1L21 7l-5-5L4 14Z"/>
+    </symbol>
+
+    <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M12 11v6m0-10v.1"/>
+    </symbol>
+
+    <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="m8 4 12 8-12 8Z"/>
+    </symbol>
+
+    <symbol id="i-repeat" viewBox="0 0 24 24">
+        <path d="m17 2 4 4-4 4M3 10V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14 0v2a2 2 0 0 1-2 2H3"/>
+    </symbol>
+
+    <symbol id="i-x-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="m9 9 6 6m0-6-6 6"/>
+    </symbol>
+
+    <symbol id="i-minus-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/>
+        <path d="M8 12h8"/>
+    </symbol>
+
+    <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 2 10 6-10 6L2 8Zm-10 11 10 6 10-6M2 18l10 6 10-6"/>
+    </symbol>
+
+    <symbol id="i-message" viewBox="0 0 24 24">
+        <path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.7-5A9 9 0 1 1 21 11Z"/>
+        <path d="M8 9h8m-8 4h5"/>
+    </symbol>
+
+</svg>
+
+<!-- ==================================================
+     HEADER
+     ================================================== -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <div class="brand">
+
+            <img
+                class="brand-logo"
+                src="https://drive.google.com/thumbnail?id=1EksYLoHp7voak-Ka3Y3txyiGM15DMPTP&sz=w300"
+                alt="JM ELT Solutions"
+                data-brand-image
+            >
+
+            <div>
+                <div class="brand-name">JM ELT Solutions</div>
+                <div class="brand-subtitle">
+                    English Learning & Assessment
+                </div>
+            </div>
+
+        </div>
+
+        <div class="header-right">
+
+            <img
+                class="cambridge-logo"
+                src="https://drive.google.com/thumbnail?id=1sd7nJwtvyEzuKaK5YTxKARFjM7dS8TGg&sz=w300"
+                alt="Cambridge English"
+                data-optional-image
+            >
+
+            <div class="header-divider"></div>
+
+            <div class="level-tag">
+                <span class="status-dot"></span>
+                C1 Advanced
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<div id="storageWarning" class="storage-warning" hidden>
+    Local storage is unavailable. Your progress may not be saved.
+</div>
+
+<main class="main">
+
+<!-- ==================================================
+     SCREEN 01: WELCOME
+     ================================================== -->
+
+<section id="welcomeScreen" class="screen active">
+
+    <div class="welcome-grid">
+
+        <article class="hero">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    Cambridge Exam Preparation
+                </div>
+
+                <h1>
+                    C1 Advanced<span>Practice Hub.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Practise with purpose.
+                    Build real confidence.
+                    Take your English further.
+                </p>
+
+            </div>
+
+            <!-- ORIGINAL VECTOR ILLUSTRATION -->
+
+            <svg class="hero-art"
+                 viewBox="0 0 600 340"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img"
+                 aria-label="Illustration of an online English learning dashboard">
+
+                <defs>
+
+                    <pattern id="dotPattern"
+                             width="17" height="17"
+                             patternUnits="userSpaceOnUse">
+                        <circle cx="3" cy="3" r="1.2"
+                                fill="#B6CABD"/>
+                    </pattern>
+
+                    <linearGradient id="screenGradient"
+                                    x1="0" x2="1">
+                        <stop offset="0%" stop-color="#FFFFFF"/>
+                        <stop offset="100%" stop-color="#F4F8F3"/>
+                    </linearGradient>
+
+                </defs>
+
+                <circle cx="315" cy="166" r="149"
+                        fill="#DFEBE0"/>
+
+                <circle cx="315" cy="166" r="131"
+                        stroke="#B9D0BE"
+                        stroke-dasharray="3 8"
+                        fill="none"/>
+
+                <rect x="420" y="16" width="130" height="130"
+                      fill="url(#dotPattern)" opacity=".7"/>
+
+                <ellipse cx="305" cy="311" rx="221" ry="13"
+                         fill="#D3E1D6"/>
+
+                <!-- Laptop -->
+
+                <rect x="100" y="47" width="402" height="239"
+                      rx="16" fill="#193D34"/>
+
+                <rect x="111" y="58" width="380" height="215"
+                      rx="8" fill="url(#screenGradient)"/>
+
+                <circle cx="301" cy="53" r="2.2"
+                        fill="#93B1A0"/>
+
+                <!-- Screen header -->
+
+                <rect x="111" y="58" width="380" height="35"
+                      rx="8" fill="#FFFFFF"/>
+
+                <circle cx="128" cy="75" r="3" fill="#E6B968"/>
+                <circle cx="139" cy="75" r="3" fill="#83A694"/>
+                <circle cx="150" cy="75" r="3" fill="#DCE7DE"/>
+
+                <rect x="176" y="70" width="93" height="7"
+                      rx="3.5" fill="#DDE8DF"/>
+
+                <!-- Screen sidebar -->
+
+                <rect x="122" y="101" width="89" height="158"
+                      rx="6" fill="#E6EFE7"/>
+
+                <rect x="135" y="116" width="25" height="25"
+                      rx="6" fill="#376B59"/>
+
+                <path d="M142 128l5 5 8-11"
+                      stroke="white" stroke-width="2"
+                      fill="none" stroke-linecap="round"/>
+
+                <g fill="#A9C1B0">
+                    <rect x="135" y="155" width="61" height="5" rx="2"/>
+                    <rect x="135" y="170" width="48" height="5" rx="2"/>
+                    <rect x="135" y="185" width="57" height="5" rx="2"/>
+                    <rect x="135" y="200" width="42" height="5" rx="2"/>
+                    <rect x="135" y="215" width="53" height="5" rx="2"/>
+                </g>
+
+                <!-- Reading panel -->
+
+                <rect x="224" y="102" width="254" height="70"
+                      rx="7" fill="#193D34"/>
+
+                <text x="238" y="127" font-size="12"
+                      font-weight="700" fill="#C6DCCE"
+                      font-family="sans-serif">
+                    C1 ADVANCED
+                </text>
+
+                <text x="238" y="149" font-size="16"
+                      font-weight="700" fill="#FFFFFF"
+                      font-family="sans-serif">
+                    Reading &amp; Use of English
+                </text>
+
+                <rect x="224" y="185" width="117" height="73"
+                      rx="7" fill="#FFFFFF" stroke="#DDE7DE"/>
+
+                <rect x="351" y="185" width="127" height="73"
+                      rx="7" fill="#FFFFFF" stroke="#DDE7DE"/>
+
+                <g stroke="#D8E4DA" stroke-width="4"
+                   stroke-linecap="round">
+                    <path d="M236 198h65M236 209h90M236 220h79M236 231h90"/>
+                </g>
+
+                <g fill="#83A694">
+                    <rect x="366" y="224" width="15" height="23" rx="3"/>
+                    <rect x="390" y="213" width="15" height="34" rx="3"/>
+                    <rect x="414" y="202" width="15" height="45" rx="3"/>
+                    <rect x="438" y="192" width="15" height="55" rx="3"
+                          fill="#376B59"/>
+                </g>
+
+                <!-- Laptop base -->
+
+                <path d="M69 286h464l-16 15H86Z"
+                      fill="#739985"/>
+
+                <path d="M267 286h70l-7 5h-56Z"
+                      fill="#B8CFC0"/>
+
+                <!-- Floating check card -->
+
+                <g transform="translate(452 179)">
+
+                    <rect width="99" height="96" rx="15"
+                          fill="#FFFFFF"
+                          stroke="#C8DCCB"
+                          stroke-width="1.5"/>
+
+                    <circle cx="49.5" cy="33" r="20"
+                            fill="#E5EFE8"/>
+
+                    <path d="m40 33 7 7 13-15"
+                          fill="none"
+                          stroke="#376B59"
+                          stroke-width="3.5"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+
+                    <rect x="19" y="66" width="61" height="5"
+                          rx="2.5" fill="#A3BEAB"/>
+
+                    <rect x="30" y="77" width="39" height="4"
+                          rx="2" fill="#D8E4DA"/>
+
+                </g>
+
+                <!-- Floating open book -->
+
+                <g transform="translate(40 121) rotate(-8)">
+
+                    <rect width="105" height="78" rx="12"
+                          fill="#E6B968"/>
+
+                    <path d="M52 22c-9-6-19-8-30-4v38c12-3 21-1 30 6
+                             9-7 18-9 30-6V18c-11-4-21-2-30 4Z"
+                          fill="none" stroke="#193D34"
+                          stroke-width="2.5"/>
+
+                    <path d="M52 22v40"
+                          stroke="#193D34" stroke-width="2.5"/>
+
+                    <path d="M29 31l15 2M29 39l15 2M60 33l15-2M60 41l15-2"
+                          stroke="#193D34" stroke-width="1.8"
+                          stroke-linecap="round"/>
+
+                </g>
+
+                <!-- Decorative vectors -->
+
+                <g stroke="#83A694" stroke-width="2"
+                   stroke-linecap="round">
+
+                    <path d="M71 45v18M62 54h18"/>
+                    <path d="M530 61v18M521 70h18"/>
+                    <path d="M52 252v14M45 259h14"/>
+
+                </g>
+
+                <circle cx="555" cy="134" r="5" fill="#E6B968"/>
+                <circle cx="83" cy="224" r="4" fill="#83A694"/>
+                <circle cx="485" cy="20" r="4" fill="#E6B968"/>
+
+            </svg>
+
+            <div class="hero-bottom">
+
+                <span class="feature-chip">
+                    <svg class="icon"><use href="#i-clock"/></svg>
+                    No time limit
+                </span>
+
+                <span class="feature-chip">
+                    <svg class="icon"><use href="#i-message"/></svg>
+                    Detailed feedback
+                </span>
+
+                <span class="feature-chip">
+                    <svg class="icon"><use href="#i-chart"/></svg>
+                    Personal progress
+                </span>
+
+            </div>
+
+        </article>
+
+        <!-- REGISTRATION CARD -->
+
+        <article class="registration">
+
+            <div class="icon-tile">
+                <svg class="icon"><use href="#i-user"/></svg>
+            </div>
+
+            <div class="eyebrow">Your learning journey</div>
+
+            <h2>Let's get started.</h2>
+
+            <p class="registration-description">
+                Enter your details to access your personal
+                C1 Advanced practice space.
+            </p>
+
+            <form id="registrationForm">
+
+                <div class="field">
+
+                    <label for="firstName">First name</label>
+
+                    <div class="input-wrapper">
+
+                        <svg class="icon">
+                            <use href="#i-user"/>
+                        </svg>
+
+                        <input
+                            type="text"
+                            id="firstName"
+                            placeholder="Your first name"
+                            autocomplete="given-name"
+                            maxlength="60"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="lastName">Last name</label>
+
+                    <div class="input-wrapper">
+
+                        <svg class="icon">
+                            <use href="#i-user"/>
+                        </svg>
+
+                        <input
+                            type="text"
+                            id="lastName"
+                            placeholder="Your last name"
+                            autocomplete="family-name"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div id="formError"
+                     class="form-error"
+                     role="alert"
+                     hidden></div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+
+                    Enter Practice Hub
+
+                    <svg class="icon">
+                        <use href="#i-arrow"/>
+                    </svg>
+
+                </button>
+
+            </form>
+
+            <div class="privacy-note">
+
+                <svg class="icon">
+                    <use href="#i-shield"/>
+                </svg>
+
+                Your progress is stored locally on this browser.
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <!-- KEY FIGURES -->
+
+    <div class="feature-strip">
+
+        <div class="feature-item">
+
+            <div class="feature-icon">
+                <svg class="icon"><use href="#i-layers"/></svg>
+            </div>
+
+            <div>
+                <div class="feature-value">08</div>
+                <div class="feature-label">Parts per mock</div>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <div class="feature-icon">
+                <svg class="icon"><use href="#i-file"/></svg>
+            </div>
+
+            <div>
+                <div class="feature-value">56</div>
+                <div class="feature-label">Questions per mock</div>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <div class="feature-icon">
+                <svg class="icon"><use href="#i-target"/></svg>
+            </div>
+
+            <div>
+                <div class="feature-value">78</div>
+                <div class="feature-label">Maximum marks</div>
+            </div>
+
+        </div>
+
+        <div class="feature-item">
+
+            <div class="feature-icon">
+                <svg class="icon"><use href="#i-book"/></svg>
+            </div>
+
+            <div>
+                <div class="feature-value">10</div>
+                <div class="feature-label">Planned practice mocks</div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- INSTRUCTOR PROFILE -->
+
+    <article class="instructor">
+
+        <img
+            class="instructor-photo"
+            src="https://drive.google.com/thumbnail?id=1yd8aHZpgwj1mJXKaP8zldJIZAwGTiIor&sz=w400"
+            alt="Dr. Jesús Miguel Lima E."
+            data-optional-image
+        >
+
+        <div>
+
+            <div class="eyebrow">Your instructor</div>
+
+            <h3 class="instructor-name">
+                Dr. Jesús Miguel Lima E.
+            </h3>
+
+            <div class="instructor-role">
+                Cambridge Exam Specialist & Trainer
+                <br>
+                JM ELT Solutions
+            </div>
+
+        </div>
+
+        <div class="instructor-seal">
+
+            <svg class="icon">
+                <use href="#i-award"/>
+            </svg>
+
+            <div>
+                <div class="eyebrow">Academic</div>
+                <strong style="font-size:13px">Excellence</strong>
+            </div>
+
+        </div>
+
+    </article>
+
+</section>
+
+<!-- ==================================================
+     SCREEN 02: PRACTICE HUB
+     ================================================== -->
+
+<section id="hubScreen" class="screen">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+
+        <button type="button" data-screen="welcome">
+            Home
+        </button>
+
+        <svg class="icon"><use href="#i-chevron"/></svg>
+
+        <strong>Practice Hub</strong>
+
+    </nav>
+
+    <div class="hub-banner">
+
+        <svg class="hub-pattern"
+             viewBox="0 0 360 360"
+             aria-hidden="true">
+
+            <g fill="none" stroke="#729987">
+
+                <circle cx="220" cy="180" r="55"/>
+                <circle cx="220" cy="180" r="85"/>
+                <circle cx="220" cy="180" r="115"/>
+                <circle cx="220" cy="180" r="145"/>
+                <circle cx="220" cy="180" r="175"/>
+
+                <path d="M20 180h340M220 0v360"/>
+
+            </g>
+
+            <circle cx="220" cy="65" r="6" fill="#E6B968"/>
+            <circle cx="135" cy="180" r="5" fill="#BCD5C3"/>
+
+        </svg>
+
+        <div class="hub-banner-content">
+
+            <div class="eyebrow">Your personal learning space</div>
+
+            <h1>
+                Welcome, <span id="hubStudentName">Student</span>.
+            </h1>
+
+            <p>
+                Every attempt is a step forward.
+            </p>
+
+        </div>
+
+        <div class="hub-avatar" id="studentInitials">JM</div>
+
+    </div>
+
+    <!-- PERFORMANCE DASHBOARD -->
+
+    <div class="metrics-grid">
+
+        <article class="metric-card">
+
+            <div class="metric-top">
+
+                <span class="metric-label">Completed mocks</span>
+
+                <svg class="icon">
+                    <use href="#i-check-circle"/>
+                </svg>
+
+            </div>
+
+            <div class="metric-value" id="completedMetric">
+                0/10
+            </div>
+
+            <div class="metric-sub">Your learning milestones</div>
+
+        </article>
+
+        <article class="metric-card">
+
+            <div class="metric-top">
+
+                <span class="metric-label">Best score</span>
+
+                <svg class="icon">
+                    <use href="#i-target"/>
+                </svg>
+
+            </div>
+
+            <div class="metric-value" id="bestScoreMetric">—</div>
+
+            <div class="metric-sub">Out of 78 marks</div>
+
+        </article>
+
+        <article class="metric-card">
+
+            <div class="metric-top">
+
+                <span class="metric-label">Total practice time</span>
+
+                <svg class="icon">
+                    <use href="#i-clock"/>
+                </svg>
+
+            </div>
+
+            <div class="metric-value" id="timeMetric">0m</div>
+
+            <div class="metric-sub">Time invested in completed attempts</div>
+
+        </article>
+
+        <article class="metric-card">
+
+            <div class="metric-top">
+
+                <span class="metric-label">Completed attempts</span>
+
+                <svg class="icon">
+                    <use href="#i-chart"/>
+                </svg>
+
+            </div>
+
+            <div class="metric-value" id="attemptsMetric">0</div>
+
+            <div class="metric-sub">Across all practice mocks</div>
+
+        </article>
+
+    </div>
+
+    <div class="section-heading">
+
+        <div>
+
+            <div class="eyebrow">Training modules</div>
+
+            <h2 style="margin-top:8px">Your practice area</h2>
+
+            <p>Select your learning module.</p>
+
+        </div>
+
+    </div>
+
+    <!-- READING AND USE OF ENGLISH -->
+
+    <article class="course-card">
+
+        <div class="course-content">
+
+            <div class="eyebrow">Paper 01</div>
+
+            <h2>Reading &amp; Use of English</h2>
+
+            <p>
+                Develop advanced reading comprehension,
+                lexical precision and grammatical accuracy through
+                complete C1 Advanced practice tests.
+            </p>
+
+            <div class="course-specs">
+
+                <span class="course-spec">8 parts</span>
+                <span class="course-spec">56 questions</span>
+                <span class="course-spec">78 marks</span>
+                <span class="course-spec">10 planned mocks</span>
+
+            </div>
+
+            <button class="btn btn-primary"
+                    type="button"
+                    data-screen="library">
+
+                Open Practice Library
+
+                <svg class="icon">
+                    <use href="#i-arrow"/>
+                </svg>
+
+            </button>
+
+        </div>
+
+        <!-- BOOK AND ANALYTICS VECTOR -->
+
+        <div class="course-art">
+
+            <svg viewBox="0 0 360 250"
+                 xmlns="http://www.w3.org/2000/svg"
+                 aria-hidden="true">
+
+                <circle cx="182" cy="122" r="111"
+                        fill="#DCE9DF"/>
+
+                <circle cx="182" cy="122" r="94"
+                        stroke="#B5CEBB"
+                        stroke-dasharray="3 7"
+                        fill="none"/>
+
+                <ellipse cx="180" cy="220" rx="142" ry="10"
+                         fill="#D0E0D3"/>
+
+                <g transform="translate(35 55)">
+
+                    <path d="M145 26C109 1 68 1 18 12v133
+                             c51-9 92-4 127 23
+                             35-27 76-32 127-23V12
+                             C222 1 181 1 145 26Z"
+                          fill="#FFFFFF"
+                          stroke="#376B59"
+                          stroke-width="2.5"/>
+
+                    <path d="M145 26v142"
+                          stroke="#376B59"
+                          stroke-width="2.5"/>
+
+                    <g stroke="#AFC8B5"
+                       stroke-width="5"
+                       stroke-linecap="round">
+
+                        <path d="M35 42q42-6 92 10"/>
+                        <path d="M35 60q42-6 92 10"/>
+                        <path d="M35 78q42-6 92 10"/>
+                        <path d="M35 96q42-6 92 10"/>
+                        <path d="M35 114q42-6 92 10"/>
+
+                        <path d="M164 52q48-16 90-10"/>
+                        <path d="M164 70q48-16 90-10"/>
+                        <path d="M164 88q48-16 90-10"/>
+
+                    </g>
+
+                    <path d="M220 7h22v52l-11-9-11 9Z"
+                          fill="#E6B968"/>
+
+                </g>
+
+                <g transform="translate(230 141)">
+
+                    <rect width="100" height="75"
+                          rx="12" fill="#193D34"/>
+
+                    <rect x="15" y="43" width="12"
+                          height="17" rx="3" fill="#91B4A0"/>
+
+                    <rect x="35" y="33" width="12"
+                          height="27" rx="3" fill="#91B4A0"/>
+
+                    <rect x="55" y="21" width="12"
+                          height="39" rx="3" fill="#C5DCC9"/>
+
+                    <rect x="75" y="11" width="12"
+                          height="49" rx="3" fill="#E6B968"/>
+
+                </g>
+
+                <g stroke="#83A694" stroke-width="2">
+                    <path d="M45 24v18M36 33h18"/>
+                    <path d="M318 46v18M309 55h18"/>
+                </g>
+
+                <circle cx="289" cy="19" r="4" fill="#E6B968"/>
+
+            </svg>
+
+        </div>
+
+    </article>
+
+    <div class="account-actions">
+
+        <button type="button"
+                class="btn btn-secondary"
+                data-screen="welcome">
+
+            <svg class="icon"><use href="#i-edit"/></svg>
+
+            Change student
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ==================================================
+     SCREEN 03: READING PRACTICE LIBRARY
+     ================================================== -->
+
+<section id="libraryScreen" class="screen">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+
+        <button type="button" data-screen="welcome">
+            Home
+        </button>
+
+        <svg class="icon"><use href="#i-chevron"/></svg>
+
+        <button type="button" data-screen="hub">
+            Practice Hub
+        </button>
+
+        <svg class="icon"><use href="#i-chevron"/></svg>
+
+        <strong>Reading &amp; Use of English</strong>
+
+    </nav>
+
+    <div class="library-banner">
+
+        <div>
+
+            <div class="eyebrow">
+                C1 Advanced · Paper 01
+            </div>
+
+            <h1>Practice Library.</h1>
+
+            <p>
+                Complete each mock to unlock the next stage
+                of your learning journey.
+            </p>
+
+        </div>
+
+        <div class="progress-ring">
+
+            <svg viewBox="0 0 112 112" aria-hidden="true">
+
+                <circle cx="56" cy="56" r="48"
+                        stroke="#D7E4D9"
+                        stroke-width="7"
+                        fill="none"/>
+
+                <circle id="libraryRing"
+                        cx="56" cy="56" r="48"
+                        stroke="#376B59"
+                        stroke-width="7"
+                        stroke-linecap="round"
+                        stroke-dasharray="301.593"
+                        stroke-dashoffset="301.593"
+                        fill="none"/>
+
+            </svg>
+
+            <div class="ring-value">
+                <strong id="libraryPercent">0%</strong>
+                <span>Completed</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="library-info">
+
+        <svg class="icon">
+            <use href="#i-info"/>
+        </svg>
+
+        <span>
+            Practice at your own pace. Your elapsed time is recorded
+            without a countdown or time limit. Detailed feedback
+            becomes available after submitting all eight parts.
+        </span>
+
+    </div>
+
+    <div class="section-heading">
+
+        <div>
+
+            <h2>Reading &amp; Use of English</h2>
+
+            <p>Ten sequential practice mocks</p>
+
+        </div>
+
+    </div>
+
+    <!-- MOCK CARDS ARE GENERATED BY JAVASCRIPT -->
+
+    <div id="mockGrid" class="mock-grid"></div>
+
+    <!-- PAPER STRUCTURE -->
+
+    <article class="structure-card">
+
+        <div class="structure-header">
+
+            <div class="feature-icon">
+
+                <svg class="icon">
+                    <use href="#i-layers"/>
+                </svg>
+
+            </div>
+
+            <div>
+
+                <h3>Paper structure</h3>
+
+                <p>
+                    Cambridge C1 Advanced format
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="structure-table">
+
+                <thead>
+
+                    <tr>
+                        <th scope="col">Part</th>
+                        <th scope="col">Task type</th>
+                        <th scope="col">Questions</th>
+                        <th scope="col">Marks</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><span class="table-part">01</span></td>
+                        <td>Multiple-Choice Cloze</td>
+                        <td>8</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">02</span></td>
+                        <td>Open Cloze</td>
+                        <td>8</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">03</span></td>
+                        <td>Word Formation</td>
+                        <td>8</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">04</span></td>
+                        <td>Key Word Transformations</td>
+                        <td>6</td>
+                        <td>12</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">05</span></td>
+                        <td>Multiple-Choice Reading</td>
+                        <td>6</td>
+                        <td>12</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">06</span></td>
+                        <td>Cross-Text Multiple Matching</td>
+                        <td>4</td>
+                        <td>8</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">07</span></td>
+                        <td>Gapped Text</td>
+                        <td>6</td>
+                        <td>12</td>
+                    </tr>
+
+                    <tr>
+                        <td><span class="table-part">08</span></td>
+                        <td>Multiple Matching</td>
+                        <td>10</td>
+                        <td>10</td>
+                    </tr>
+
+                </tbody>
+
+                <tfoot>
+
+                    <tr>
+                        <td colspan="2">Total</td>
+                        <td>56</td>
+                        <td>78</td>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </article>
+
+    <!-- FEEDBACK SYSTEM DESCRIPTION -->
+
+    <article class="feedback-strip">
+
+        <h3>Understand every answer.</h3>
+
+        <div class="feedback-grid">
+
+            <div class="feedback-item feedback-correct">
+
+                <svg class="icon">
+                    <use href="#i-check-circle"/>
+                </svg>
+
+                <h4>Correct answers</h4>
+
+                <p>
+                    Discover why your answer works and why
+                    the alternative options do not.
+                </p>
+
+            </div>
+
+            <div class="feedback-item feedback-incorrect">
+
+                <svg class="icon">
+                    <use href="#i-x-circle"/>
+                </svg>
+
+                <h4>Incorrect answers</h4>
+
+                <p>
+                    Understand your mistakes through grammatical,
+                    lexical and contextual explanations.
+                </p>
+
+            </div>
+
+            <div class="feedback-item feedback-partial">
+
+                <svg class="icon">
+                    <use href="#i-minus-circle"/>
+                </svg>
+
+                <h4>Partial credit</h4>
+
+                <p>
+                    Understand the individual scoring components
+                    of Key Word Transformations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    <div class="account-actions">
+
+        <button class="btn btn-secondary"
+                type="button"
+                data-screen="hub">
+
+            <svg class="icon">
+                <use href="#i-back"/>
+            </svg>
+
+            Back to Practice Hub
+
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ==================================================
+     FOOTER
+     ================================================== -->
+
+<footer class="footer">
+
+    <div class="footer-inner">
+
+        <div class="footer-top">
+
+            <div>
+
+                <div class="footer-brand">JM ELT Solutions</div>
+
+                <div class="footer-sub">
+                    English Learning & Assessment
+                </div>
+
+            </div>
+
+            <div class="footer-author">
+
+                Designed & developed by
+                <br>
+                Dr. Jesús Miguel Lima E.
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>
+                © <span id="currentYear"></span>
+                JM ELT Solutions. All rights reserved.
+            </span>
+
+            <span>
+                Independent preparation platform.
+                Unofficial Cambridge practice materials.
+                Not affiliated with or endorsed by Cambridge.
+            </span>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<script>
+
+"use strict";
+
+/* ==================================================
+   APPLICATION CONFIGURATION
+   Shared storage contract for all C1 practice mocks.
+   ================================================== */
+
+const STORAGE_KEY = "jm_elt_c1_practice_v1";
+
+const TOTAL_MOCKS = 10;
+const TOTAL_QUESTIONS = 56;
+const MAX_MARKS = 78;
+
+/*
+   Set published to true only after uploading
+   the corresponding examination file to GitHub.
+
+   Mock 01 is enabled in the catalogue.
+   Its examination file must be uploaded separately.
+*/
+
+const MOCKS = Array.from(
+    { length: TOTAL_MOCKS },
+    (_, index) => {
+
+        const id = index + 1;
+        const number = String(id).padStart(2, "0");
+
+        return {
+            id: id,
+            number: number,
+            title: `Practice Mock ${number}`,
+            file: `mock-${number}-reading.html`,
+            published: id === 1
+        };
+
+    }
+);
+
+/* ==================================================
+   STATE MANAGEMENT
+   ================================================== */
+
+function emptyDatabase() {
+
+    return {
+        version: 1,
+        activeProfile: null,
+        profiles: {}
+    };
+
+}
+
+let database = emptyDatabase();
+let storageAvailable = true;
+let activeScreen = "welcome";
+
+function readDatabase() {
+
+    try {
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) return emptyDatabase();
+
+        const parsed = JSON.parse(raw);
+
+        if (
+            !parsed ||
+            parsed.version !== 1 ||
+            !parsed.profiles ||
+            typeof parsed.profiles !== "object" ||
+            Array.isArray(parsed.profiles)
+        ) {
+
+            return emptyDatabase();
+
+        }
+
+        return parsed;
+
+    } catch (error) {
+
+        console.warn("Storage read error:", error);
+
+        showStorageWarning();
+
+        return emptyDatabase();
+
+    }
+
+}
+
+function saveDatabase() {
+
+    try {
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(database)
+        );
+
+        return true;
+
+    } catch (error) {
+
+        console.warn("Storage save error:", error);
+
+        showStorageWarning();
+
+        return false;
+
+    }
+
+}
+
+function showStorageWarning() {
+
+    storageAvailable = false;
+
+    document.getElementById("storageWarning").hidden = false;
+
+}
+
+function getProfile() {
+
+    if (!database.activeProfile) return null;
+
+    if (
+        !Object.prototype.hasOwnProperty.call(
+            database.profiles,
+            database.activeProfile
+        )
+    ) {
+
+        return null;
+
+    }
+
+    return database.profiles[database.activeProfile];
+
+}
+
+function normalizeName(value) {
+
+    return value
+        .normalize("NFC")
+        .trim()
+        .replace(/\s+/g, " ");
+
+}
+
+function makeProfileId(firstName, lastName) {
+
+    return "student:" + JSON.stringify([
+        firstName.toLocaleLowerCase("en"),
+        lastName.toLocaleLowerCase("en")
+    ]);
+
+}
+
+function getMockRecord(mockId) {
+
+    const profile = getProfile();
+
+    if (!profile || !profile.mocks) return {};
+
+    return profile.mocks[String(mockId)] || {};
+
+}
+
+function getValidAttempts(mockId) {
+
+    const record = getMockRecord(mockId);
+
+    if (!Array.isArray(record.attempts)) return [];
+
+    return record.attempts.filter(attempt => {
+
+        return (
+            attempt &&
+            attempt.completed === true &&
+            Number.isFinite(attempt.score) &&
+            attempt.score >= 0 &&
+            attempt.score <= MAX_MARKS
+        );
+
+    });
+
+}
+
+function isMockCompleted(mockId) {
+
+    return getValidAttempts(mockId).length > 0;
+
+}
+
+function prerequisitesCompleted(mockId) {
+
+    for (let i = 1; i < mockId; i++) {
+
+        if (!isMockCompleted(i)) return false;
+
+    }
+
+    return true;
+
+}
+
+function canAccessMock(mockId) {
+
+    const mock = MOCKS.find(item => item.id === mockId);
+
+    if (!mock) return false;
+
+    return mock.published && prerequisitesCompleted(mockId);
+
+}
+
+/* ==================================================
+   SVG HELPER
+   ================================================== */
+
+function icon(name) {
+
+    return `
+        <svg class="icon" aria-hidden="true">
+            <use href="#i-${name}"></use>
+        </svg>
+    `;
+
+}
+
+/* ==================================================
+   REGISTRATION
+   ================================================== */
+
+document.getElementById("registrationForm")
+    .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const firstName = normalizeName(
+            document.getElementById("firstName").value
+        );
+
+        const lastName = normalizeName(
+            document.getElementById("lastName").value
+        );
+
+        const errorBox = document.getElementById("formError");
+
+        if (!firstName || !lastName) {
+
+            errorBox.textContent =
+                "Please enter your first name and last name.";
+
+            errorBox.hidden = false;
+
+            return;
+
+        }
+
+        errorBox.hidden = true;
+
+        database = readDatabase();
+
+        const profileId = makeProfileId(firstName, lastName);
+
+        if (
+            !Object.prototype.hasOwnProperty.call(
+                database.profiles,
+                profileId
+            )
+        ) {
+
+            database.profiles[profileId] = {
+                firstName: firstName,
+                lastName: lastName,
+                createdAt: new Date().toISOString(),
+                mocks: {}
+            };
+
+        } else {
+
+            database.profiles[profileId].firstName = firstName;
+            database.profiles[profileId].lastName = lastName;
+
+        }
+
+        database.activeProfile = profileId;
+
+        if (!saveDatabase()) {
+
+            errorBox.textContent =
+                "Please enable local browser storage before starting.";
+
+            errorBox.hidden = false;
+
+            return;
+
+        }
+
+        showScreen("hub");
+
+    });
+
+/* ==================================================
+   SCREEN ROUTING
+   ================================================== */
+
+const SCREENS = {
+
+    welcome: document.getElementById("welcomeScreen"),
+
+    hub: document.getElementById("hubScreen"),
+
+    library: document.getElementById("libraryScreen")
+
+};
+
+function showScreen(name, updateUrl = true) {
+
+    if (!Object.prototype.hasOwnProperty.call(SCREENS, name)) {
+
+        name = "welcome";
+
+    }
+
+    if (name !== "welcome" && !getProfile()) {
+
+        name = "welcome";
+
+    }
+
+    activeScreen = name;
+
+    Object.entries(SCREENS).forEach(([key, element]) => {
+
+        element.classList.toggle("active", key === name);
+
+    });
+
+    if (name === "welcome") {
+
+        populateRegistration();
+
+    }
+
+    if (name === "hub") {
+
+        renderDashboard();
+
+    }
+
+    if (name === "library") {
+
+        renderMockLibrary();
+
+    }
+
+    if (updateUrl) {
+
+        history.replaceState(
+            null,
+            "",
+            window.location.pathname +
+            window.location.search +
+            "#" + name
+        );
+
+    }
+
+    window.scrollTo({
+        top: 0,
+        behavior: "auto"
+    });
+
+}
+
+document.addEventListener("click", event => {
+
+    const trigger = event.target.closest("[data-screen]");
+
+    if (!trigger) return;
+
+    event.preventDefault();
+
+    showScreen(trigger.dataset.screen);
+
+});
+
+window.addEventListener("hashchange", () => {
+
+    const route = location.hash.slice(1);
+
+    showScreen(route || "welcome", false);
+
+});
+
+function populateRegistration() {
+
+    const profile = getProfile();
+
+    if (!profile) return;
+
+    document.getElementById("firstName").value =
+        profile.firstName || "";
+
+    document.getElementById("lastName").value =
+        profile.lastName || "";
+
+}
+
+/* ==================================================
+   PERFORMANCE METRICS
+   ================================================== */
+
+function getAllAttempts() {
+
+    return MOCKS.flatMap(mock => getValidAttempts(mock.id));
+
+}
+
+function getCompletedCount() {
+
+    return MOCKS.filter(
+        mock => isMockCompleted(mock.id)
+    ).length;
+
+}
+
+function formatDuration(seconds) {
+
+    const safeSeconds = Number.isFinite(seconds)
+        ? Math.max(0, Math.floor(seconds))
+        : 0;
+
+    const hours = Math.floor(safeSeconds / 3600);
+
+    const minutes = Math.floor(
+        (safeSeconds % 3600) / 60
+    );
+
+    if (hours > 0) {
+
+        return `${hours}h ${minutes}m`;
+
+    }
+
+    return `${minutes}m`;
+
+}
+
+function renderDashboard() {
+
+    const profile = getProfile();
+
+    if (!profile) return;
+
+    document.getElementById("hubStudentName").textContent =
+        profile.firstName;
+
+    const initials =
+        Array.from(profile.firstName || "")[0] +
+        (Array.from(profile.lastName || "")[0] || "");
+
+    document.getElementById("studentInitials").textContent =
+        initials.toUpperCase();
+
+    const attempts = getAllAttempts();
+
+    const completed = getCompletedCount();
+
+    const bestScore = attempts.length
+        ? Math.max(...attempts.map(attempt => attempt.score))
+        : null;
+
+    const totalSeconds = attempts.reduce(
+        (total, attempt) => {
+
+            const seconds = Number(attempt.elapsedSeconds);
+
+            return total + (
+                Number.isFinite(seconds)
+                    ? Math.max(0, seconds)
+                    : 0
+            );
+
+        },
+        0
+    );
+
+    document.getElementById("completedMetric").textContent =
+        `${completed}/${TOTAL_MOCKS}`;
+
+    document.getElementById("bestScoreMetric").textContent =
+        bestScore === null ? "—" : `${bestScore}/${MAX_MARKS}`;
+
+    document.getElementById("timeMetric").textContent =
+        formatDuration(totalSeconds);
+
+    document.getElementById("attemptsMetric").textContent =
+        attempts.length;
+
+}
+
+/* ==================================================
+   MOCK LIBRARY & SEQUENTIAL UNLOCKING
+   ================================================== */
+
+function renderMockLibrary() {
+
+    const completed = getCompletedCount();
+
+    const percent = Math.round(
+        completed / TOTAL_MOCKS * 100
+    );
+
+    const circumference = 2 * Math.PI * 48;
+
+    document.getElementById("libraryPercent").textContent =
+        `${percent}%`;
+
+    document.getElementById("libraryRing")
+        .setAttribute(
+            "stroke-dashoffset",
+            circumference * (1 - percent / 100)
+        );
+
+    const grid = document.getElementById("mockGrid");
+
+    grid.replaceChildren();
+
+    MOCKS.forEach(mock => {
+
+        const record = getMockRecord(mock.id);
+
+        const attempts = getValidAttempts(mock.id);
+
+        const completedMock = attempts.length > 0;
+
+        const prerequisites = prerequisitesCompleted(mock.id);
+
+        const available = canAccessMock(mock.id);
+
+        const draft = record.draft || null;
+
+        const answered = draft &&
+            Number.isFinite(draft.answeredCount)
+
+            ? Math.min(
+                TOTAL_QUESTIONS,
+                Math.max(0, Math.floor(draft.answeredCount))
+            )
+
+            : 0;
+
+        const hasDraft = Boolean(draft && !draft.completed);
+
+        const bestScore = completedMock
+
+            ? Math.max(
+                ...attempts.map(attempt => attempt.score)
+            )
+
+            : null;
+
+        const progress = Math.round(
+            answered / TOTAL_QUESTIONS * 100
+        );
+
+        const card = document.createElement("article");
+
+        card.className = "mock-card " +
+            (available ? "available" : "locked") +
+            (completedMock ? " completed" : "");
+
+        let status = "";
+
+        if (completedMock) {
+
+            status = `
+                <span class="mock-status">
+                    ${icon("check-circle")}
+                    Completed
+                </span>
+            `;
+
+        } else if (!available) {
+
+            status = `
+                <span class="mock-lock" aria-label="Locked">
+                    ${icon("lock")}
+                </span>
+            `;
+
+        } else {
+
+            status = `
+                <span class="mock-status">
+                    <span class="status-dot"></span>
+                    Available
+                </span>
+            `;
+
+        }
+
+        let action = "";
+
+        if (available) {
+
+            const label = hasDraft
+
+                ? "Resume Practice"
+
+                : completedMock
+
+                    ? "Review / Retake"
+
+                    : "Start Practice";
+
+            const buttonIcon = completedMock && !hasDraft
+
+                ? "repeat"
+
+                : "play";
+
+            action = `
+                <a href="./${mock.file}"
+                   class="btn btn-primary btn-full">
+
+                    ${icon(buttonIcon)}
+
+                    ${label}
+
+                    ${icon("arrow")}
+
+                </a>
+            `;
+
+        } else {
+
+            let lockText;
+
+            if (!prerequisites) {
+
+                lockText =
+                    `Complete Mock ${
+                        String(mock.id - 1).padStart(2, "0")
+                    } to unlock`;
+
+            } else {
+
+                lockText = "Awaiting publication";
+
+            }
+
+            action = `
+                <button type="button"
+                        class="locked-button"
+                        disabled>
+
+                    ${icon("lock")}
+
+                    ${lockText}
+
+                </button>
+            `;
+
+        }
+
+        const progressHtml = hasDraft
+
+            ? `
+                <div class="mock-progress">
+
+                    <div class="progress-track">
+
+                        <div class="progress-fill"
+                             style="width:${progress}%"></div>
+
+                    </div>
+
+                    <div class="progress-caption">
+
+                        <span>${answered}/56 answered</span>
+
+                        <span>${progress}%</span>
+
+                    </div>
+
+                </div>
+            `
+
+            : "";
+
+        const scoreHtml = completedMock
+
+            ? `
+                <div class="mock-detail">
+
+                    ${icon("award")}
+
+                    Best: ${bestScore}/78
+
+                </div>
+            `
+
+            : "";
+
+        card.innerHTML = `
+
+            <div class="mock-top">
+
+                <div class="mock-number">
+                    ${mock.number}
+                </div>
+
+                <div class="mock-name">
+
+                    <h3>${mock.title}</h3>
+
+                    <p>Reading &amp; Use of English</p>
+
+                </div>
+
+                ${status}
+
+            </div>
+
+            <div class="mock-details">
+
+                <div class="mock-detail">
+
+                    ${icon("layers")}
+
+                    8 parts
+
+                </div>
+
+                <div class="mock-detail">
+
+                    ${icon("file")}
+
+                    56 questions
+
+                </div>
+
+                <div class="mock-detail">
+
+                    ${icon("clock")}
+
+                    Untimed
+
+                </div>
+
+                ${scoreHtml}
+
+            </div>
+
+            ${progressHtml}
+
+            <div class="mock-action">
+
+                ${action}
+
+            </div>
+
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+/* ==================================================
+   PUBLICATION AND STORAGE CONTRACT
+   ================================================== */
+
+/*
+
+   The examination engine must use:
+
+   STORAGE_KEY = "jm_elt_c1_practice_v1"
+
+   Active student:
+
+   database.profiles[database.activeProfile]
+
+   Mock record:
+
+   profile.mocks["1"] = {
+
+       draft: {
+           answeredCount: 0,
+           answers: {},
+           flagged: [],
+           elapsedSeconds: 0,
+           currentPart: 1,
+           completed: false
+       },
+
+       attempts: [
+           {
+               completed: true,
+               score: 61,
+               maxScore: 78,
+               readingScore: 39,
+               useOfEnglishScore: 22,
+               elapsedSeconds: 4200,
+               submittedAt: "ISO date",
+               answers: {},
+               partScores: {}
+           }
+       ]
+
+   };
+
+   IMPORTANT:
+
+   An attempt is considered completed only after
+   the student voluntarily submits all eight parts
+   of the practice examination.
+
+   The examination engine must also verify access
+   prerequisites before displaying an exam.
+
+   Practice Mode unlocks are learning controls,
+   not server-side security or authentication.
+
+*/
+
+/* ==================================================
+   EXTERNAL IMAGE FALLBACKS
+   ================================================== */
+
+function applyImageFallback(img) {
+
+    if (img.dataset.fallbackApplied) return;
+
+    img.dataset.fallbackApplied = "true";
+
+    if (img.hasAttribute("data-brand-image")) {
+
+        const fallback = document.createElement("div");
+
+        fallback.textContent = "JM";
+        fallback.className = "brand-logo";
+
+        fallback.style.display = "flex";
+        fallback.style.alignItems = "center";
+        fallback.style.justifyContent = "center";
+        fallback.style.background = "#193D34";
+        fallback.style.color = "#FFFFFF";
+        fallback.style.fontWeight = "800";
+
+        img.replaceWith(fallback);
+
+    } else {
+
+        img.hidden = true;
+
+    }
+
+}
+
+document.querySelectorAll(
+    "img[data-brand-image], img[data-optional-image]"
+).forEach(img => {
+
+    img.addEventListener("error", () => {
+
+        applyImageFallback(img);
+
+    });
+
+    if (img.complete && img.naturalWidth === 0) {
+
+        applyImageFallback(img);
+
+    }
+
+});
+
+/* ==================================================
+   REFRESH SAVED PROGRESS
+   ================================================== */
+
+window.addEventListener("pageshow", () => {
+
+    database = readDatabase();
+
+    if (activeScreen !== "welcome") {
+
+        showScreen(activeScreen, false);
+
+    }
+
+});
+
+window.addEventListener("storage", event => {
+
+    if (event.key !== STORAGE_KEY) return;
+
+    database = readDatabase();
+
+    if (activeScreen !== "welcome") {
+
+        showScreen(activeScreen, false);
+
+    }
+
+});
+
+/* ==================================================
+   INITIALIZATION
+   ================================================== */
+
+function initialize() {
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    try {
+
+        const testKey = STORAGE_KEY + "_test";
+
+        localStorage.setItem(testKey, "1");
+
+        localStorage.removeItem(testKey);
+
+    } catch (error) {
+
+        showStorageWarning();
+
+    }
+
+    database = readDatabase();
+
+    const requestedScreen = window.location.hash.slice(1);
+
+    const initialScreen = getProfile()
+
+        ? (
+            ["welcome", "hub", "library"].includes(requestedScreen)
+                ? requestedScreen
+                : "hub"
+          )
+
+        : "welcome";
+
+    showScreen(initialScreen);
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>

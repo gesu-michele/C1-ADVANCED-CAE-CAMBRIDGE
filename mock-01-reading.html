@@ -1,0 +1,6852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#193D34">
+
+<title>C1 Advanced — Practice Mock 01 | JM ELT Solutions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --forest:#193D34;
+    --deep:#102D26;
+    --green:#376B59;
+    --sage:#83A694;
+    --mint:#E5EFE8;
+    --soft:#F0F5F1;
+    --ivory:#FAF9F6;
+    --white:#FFFFFF;
+    --gold:#E6B968;
+    --gold-soft:#FBF3E2;
+    --ink:#192B25;
+    --muted:#65796D;
+    --border:#DFE7E0;
+    --success:#22845C;
+    --success-bg:#EDF8F0;
+    --danger:#B94444;
+    --danger-bg:#FFF1F0;
+    --amber:#94691F;
+    --shadow:0 10px 35px rgba(25,61,52,.065);
+}
+
+* {box-sizing:border-box}
+
+html {
+    scroll-behavior:smooth;
+    scroll-padding-top:110px;
+}
+
+body {
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'DM Sans',sans-serif;
+    font-size:17px;
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+}
+
+[hidden] {display:none!important}
+
+h1,h2,h3,h4 {
+    font-family:'Manrope',sans-serif;
+    color:var(--forest);
+    line-height:1.3;
+    font-weight:800;
+}
+
+h1,h2,h3,h4,p {margin-top:0}
+
+button,input,select {font:inherit}
+button {cursor:pointer}
+button:disabled {cursor:not-allowed;opacity:.5}
+a {color:inherit;text-decoration:none}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline:3px solid var(--gold);
+    outline-offset:3px;
+}
+
+.icon {
+    width:21px;
+    height:21px;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    fill:none;
+    flex-shrink:0;
+}
+
+.eyebrow {
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1.8px;
+    color:var(--green);
+}
+
+.muted {color:var(--muted)}
+.small {font-size:14px}
+
+.btn {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border:1px solid transparent;
+    border-radius:10px;
+    padding:13px 19px;
+    font-size:14px;
+    font-weight:700;
+    transition:.2s ease;
+}
+
+.btn-primary {
+    background:var(--forest);
+    color:white;
+}
+
+.btn-primary:hover {background:var(--green)}
+
+.btn-outline {
+    background:white;
+    color:var(--forest);
+    border-color:var(--border);
+}
+
+.btn-outline:hover {background:var(--soft)}
+
+.btn-full {width:100%}
+
+/* HEADER */
+
+.header {
+    background:rgba(255,255,255,.97);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.header-inner {
+    max-width:1650px;
+    margin:auto;
+    padding:13px 3%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand-logo {
+    width:48px;
+    height:48px;
+    border-radius:10px;
+    object-fit:contain;
+    background:var(--soft);
+}
+
+.brand-name {
+    font-family:'Manrope',sans-serif;
+    color:var(--forest);
+    font-size:20px;
+    font-weight:800;
+}
+
+.brand-sub {
+    font-size:10px;
+    letter-spacing:1.2px;
+    color:var(--muted);
+}
+
+.header-right {
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.cambridge-logo {
+    width:94px;
+    max-height:40px;
+    object-fit:contain;
+}
+
+.avatar {
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--mint);
+}
+
+.timer {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 17px;
+    background:var(--soft);
+    color:var(--forest);
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.timer-label {
+    font-size:10px;
+    line-height:1.4;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    color:var(--muted);
+}
+
+.timer-value {
+    font-family:'Manrope',sans-serif;
+    font-size:24px;
+    font-weight:800;
+    font-variant-numeric:tabular-nums;
+    line-height:1.2;
+}
+
+.top-progress {
+    height:4px;
+    background:var(--mint);
+}
+
+.top-progress-fill {
+    height:100%;
+    width:0;
+    background:var(--green);
+    transition:width .3s;
+}
+
+/* GENERAL LAYOUT */
+
+.shell {
+    max-width:1650px;
+    margin:auto;
+    padding:25px 3% 55px;
+}
+
+.breadcrumb {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:13px;
+    color:var(--muted);
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.breadcrumb .icon {
+    width:14px;
+    height:14px;
+}
+
+.hero {
+    position:relative;
+    overflow:hidden;
+    background:var(--forest);
+    color:white;
+    border-radius:23px;
+    padding:31px 35px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.hero .eyebrow {color:#B9D5C4}
+
+.hero h1 {
+    color:white;
+    font-size:clamp(28px,3.5vw,44px);
+    letter-spacing:-1.5px;
+    margin:10px 0;
+}
+
+.hero p {
+    color:#D0E0D6;
+    margin-bottom:0;
+    font-size:15px;
+}
+
+.hero-content {
+    position:relative;
+    z-index:2;
+}
+
+.hero-vector {
+    width:270px;
+    flex-shrink:0;
+}
+
+.hero-chips {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:17px;
+}
+
+.hero-chip {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    border:1px solid #628676;
+    padding:6px 13px;
+    border-radius:30px;
+    font-size:12px;
+    color:#DAE9DF;
+}
+
+.hero-chip .icon {
+    width:15px;
+    height:15px;
+}
+
+/* STATUS */
+
+.status-strip {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    border:1px solid var(--border);
+    background:var(--border);
+    border-radius:16px;
+    overflow:hidden;
+    margin:22px 0;
+}
+
+.status-item {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:17px 20px;
+    background:white;
+}
+
+.status-icon {
+    width:42px;
+    height:42px;
+    border-radius:11px;
+    background:var(--soft);
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    flex-shrink:0;
+}
+
+.status-value {
+    font-family:'Manrope',sans-serif;
+    font-size:23px;
+    font-weight:800;
+    color:var(--forest);
+    line-height:1.25;
+}
+
+.status-label {
+    font-size:13px;
+    color:var(--muted);
+}
+
+/* PART NAVIGATION */
+
+.part-tabs {
+    display:grid;
+    grid-template-columns:repeat(8,minmax(105px,1fr));
+    overflow-x:auto;
+    gap:8px;
+    padding:4px 1px 13px;
+}
+
+.part-tab {
+    border:1px solid var(--border);
+    background:white;
+    color:var(--muted);
+    border-radius:10px;
+    text-align:center;
+    padding:13px 8px;
+}
+
+.part-tab strong {
+    display:block;
+    font-size:15px;
+}
+
+.part-tab span {
+    display:block;
+    font-size:11px;
+}
+
+.part-tab.active {
+    background:var(--forest);
+    border-color:var(--forest);
+    color:white;
+}
+
+.part-tab.finished:not(.active) {
+    background:var(--mint);
+    color:var(--green);
+}
+
+/* WORKSPACE */
+
+.workspace {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 245px;
+    align-items:start;
+    gap:21px;
+    margin-top:10px;
+}
+
+.exam-card {
+    min-width:0;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.part-header {
+    padding:25px 29px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.part-heading {
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.part-number {
+    width:55px;
+    height:55px;
+    border-radius:13px;
+    background:var(--mint);
+    color:var(--forest);
+    display:grid;
+    place-items:center;
+    font-family:'Manrope',sans-serif;
+    font-size:27px;
+    font-weight:800;
+}
+
+.part-header h2 {
+    font-size:27px;
+    margin:4px 0 0;
+    letter-spacing:-.7px;
+}
+
+.mark-chip {
+    padding:8px 13px;
+    border-radius:8px;
+    background:var(--gold-soft);
+    color:var(--amber);
+    font-size:13px;
+    font-weight:700;
+}
+
+.part-content {padding:28px}
+
+.instructions {
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:19px 21px;
+    background:var(--soft);
+    border:1px solid #D6E4D7;
+    border-radius:12px;
+    color:#3D5C4D;
+    font-size:16px;
+    line-height:1.85;
+    margin-bottom:23px;
+}
+
+.instructions .icon {
+    width:23px;
+    height:23px;
+    margin-top:4px;
+}
+
+.digital-note {
+    font-size:13px;
+    color:var(--muted);
+    margin:-10px 0 24px;
+}
+
+/* WORKED EXAMPLES */
+
+.example {
+    position:relative;
+    overflow:hidden;
+    background:#F7FAF5;
+    border:1px solid #CEDFD1;
+    border-left:5px solid var(--green);
+    border-radius:14px;
+    padding:24px;
+    margin:24px 0 30px;
+}
+
+.example::after {
+    content:"";
+    width:190px;
+    height:190px;
+    border:1px solid #D8E6DA;
+    border-radius:50%;
+    position:absolute;
+    right:-100px;
+    top:-100px;
+    pointer-events:none;
+}
+
+.example-heading {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:18px;
+}
+
+.example-icon {
+    width:43px;
+    height:43px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:var(--mint);
+    color:var(--forest);
+}
+
+.example-heading h3 {
+    margin:0;
+    font-size:22px;
+}
+
+.example-text {
+    font-size:18px;
+    line-height:1.9;
+}
+
+.example-options {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin:18px 0;
+}
+
+.example-option {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:9px;
+    font-size:16px;
+}
+
+.example-option.correct {
+    background:var(--success-bg);
+    color:var(--success);
+    font-weight:800;
+    border-color:#9AC6A7;
+}
+
+.answer-sheet {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.sheet-letter {
+    min-width:31px;
+    height:37px;
+    display:grid;
+    place-items:center;
+    padding:4px;
+    border:1px solid #BCD1C1;
+    background:white;
+    color:var(--forest);
+    border-radius:5px;
+    font-weight:800;
+    font-size:18px;
+}
+
+.sheet-bubble {
+    width:35px;
+    height:35px;
+    display:grid;
+    place-items:center;
+    border:1px solid #B3C9B9;
+    border-radius:50%;
+    background:white;
+    color:var(--forest);
+    font-weight:800;
+}
+
+.sheet-bubble.selected {
+    background:var(--forest);
+    border-color:var(--forest);
+    color:white;
+}
+
+.solved-gap {
+    display:inline-block;
+    padding:2px 8px;
+    background:var(--success-bg);
+    color:var(--success);
+    border-bottom:2px solid var(--success);
+    border-radius:5px;
+    font-weight:800;
+}
+
+/* READING TEXT AND INLINE ANSWERS */
+
+.passage {
+    font-size:18px;
+    line-height:2;
+    overflow-wrap:break-word;
+}
+
+.passage h3 {
+    font-size:28px;
+    letter-spacing:-.7px;
+    margin-bottom:22px;
+}
+
+.passage p {margin-bottom:23px}
+
+.passage-intro {
+    font-style:italic;
+    color:var(--muted);
+    border-bottom:1px solid var(--border);
+    padding-bottom:17px;
+}
+
+.gap {
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    vertical-align:middle;
+    margin:3px;
+    max-width:100%;
+}
+
+.gap-number {
+    background:var(--mint);
+    color:var(--forest);
+    padding:2px 7px;
+    border-radius:6px;
+    font-weight:800;
+    font-size:13px;
+}
+
+.gap-input,
+.gap-select,
+.match-select,
+.transform-input {
+    border:1.5px solid #A6BEAC;
+    border-radius:8px;
+    background:#F8FBF7;
+    color:var(--forest);
+    font-size:16px;
+    font-weight:700;
+    padding:9px 11px;
+    min-width:0;
+}
+
+.gap-input {
+    width:170px;
+    text-transform:uppercase;
+}
+
+.gap-select {max-width:215px}
+
+.match-select {width:100%}
+
+.flag-button {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:none;
+    color:#93A79A;
+    padding:5px;
+}
+
+.flag-button .icon {
+    width:18px;
+    height:18px;
+}
+
+.flag-button.active {color:var(--amber)}
+
+.flag-button.active .icon {fill:var(--gold)}
+
+/* WORD FORMATION */
+
+.wf-container {
+    border:1px solid var(--border);
+    border-radius:15px;
+    overflow:hidden;
+    padding-bottom:25px;
+}
+
+.wf-header {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 185px;
+    background:var(--forest);
+    color:white;
+}
+
+.wf-header div {
+    padding:14px 19px;
+    font-size:12px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.wf-header div:last-child {
+    background:#285344;
+    border-left:1px solid #5D8171;
+    text-align:center;
+}
+
+.wf-title {
+    text-align:center;
+    font-size:28px;
+    padding:26px 20px 15px;
+    margin:0;
+}
+
+.wf-row {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) 185px;
+    align-items:center;
+}
+
+.wf-text {
+    padding:9px 21px;
+    font-size:18px;
+    line-height:2;
+}
+
+.wf-root-cell {
+    padding:10px 14px;
+    min-width:0;
+}
+
+.wf-root {
+    display:block;
+    background:var(--gold-soft);
+    color:#74551F;
+    border:1px solid #E5D2AE;
+    font-family:'Manrope',sans-serif;
+    font-weight:800;
+    font-size:17px;
+    text-align:center;
+    padding:11px 8px;
+    border-radius:8px;
+    overflow-wrap:anywhere;
+}
+
+.wf-paragraph-gap {height:23px}
+
+/* QUESTIONS */
+
+.question-card {
+    border:1px solid var(--border);
+    background:#FCFDFC;
+    border-radius:13px;
+    padding:20px;
+    margin-bottom:17px;
+    scroll-margin-top:110px;
+}
+
+.question-top {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:14px;
+}
+
+.question-title {
+    font-size:17px;
+    font-weight:700;
+    line-height:1.75;
+    flex:1;
+}
+
+.question-number {
+    display:inline-grid;
+    place-items:center;
+    min-width:31px;
+    height:31px;
+    background:var(--mint);
+    color:var(--forest);
+    border-radius:7px;
+    font-weight:800;
+    font-size:14px;
+    margin-right:6px;
+}
+
+.option {
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:9px;
+    padding:12px;
+    margin:9px 0;
+    font-size:16px;
+    line-height:1.7;
+    cursor:pointer;
+}
+
+.option:hover {border-color:var(--sage)}
+
+.option:has(input:checked) {
+    background:var(--soft);
+    border-color:var(--green);
+}
+
+.option input {
+    accent-color:var(--green);
+    width:18px;
+    height:18px;
+    margin:5px 0 0;
+    flex-shrink:0;
+}
+
+.option-letter {
+    color:var(--green);
+    font-weight:800;
+    font-size:16px;
+}
+
+/* TRANSFORMATIONS */
+
+.transform-original,
+.transform-sentence {
+    font-size:18px;
+    line-height:1.9;
+}
+
+.keyword {
+    display:inline-flex;
+    align-items:center;
+    gap:11px;
+    background:var(--gold-soft);
+    color:#74551F;
+    border:1px solid #E5D2AC;
+    border-radius:8px;
+    padding:10px 18px;
+    font-family:'Manrope',sans-serif;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    margin:4px 0 18px;
+}
+
+.transform-input {
+    width:100%;
+    font-size:18px;
+    font-weight:800;
+    padding:13px 15px;
+    margin:9px 0;
+    text-transform:uppercase;
+}
+
+.word-count {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:10px;
+}
+
+.word-count.invalid {color:var(--danger)}
+
+/* SPLIT READING INTERFACE */
+
+.split {
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+    gap:20px;
+    align-items:start;
+}
+
+.reading-panel {
+    min-width:0;
+    background:#F9FAF7;
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:23px;
+    overflow:auto;
+    max-height:78vh;
+    scrollbar-color:var(--sage) var(--soft);
+    scrollbar-width:thin;
+}
+
+.questions-panel {min-width:0}
+
+.extract {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:19px;
+    margin-bottom:17px;
+}
+
+.extract:last-child {margin-bottom:0}
+
+.extract-label {
+    display:inline-block;
+    color:white;
+    background:var(--forest);
+    padding:5px 12px;
+    border-radius:7px;
+    font-size:15px;
+    font-weight:800;
+    margin-bottom:11px;
+}
+
+.extract p {
+    font-size:17px;
+    line-height:1.95;
+    margin-bottom:0;
+}
+
+.paragraph-choice {
+    border:1px solid var(--border);
+    background:white;
+    border-radius:11px;
+    padding:17px;
+    margin-bottom:14px;
+    font-size:16px;
+    line-height:1.85;
+}
+
+.paragraph-choice.used {
+    border-color:var(--sage);
+    background:var(--soft);
+}
+
+.gapped-control {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    background:var(--mint);
+    border:1px dashed #A1BDAB;
+    padding:12px;
+    border-radius:10px;
+    margin:17px 0;
+}
+
+.gapped-control strong {
+    font-size:14px;
+    color:var(--forest);
+}
+
+.inserted-paragraph {
+    background:var(--soft);
+    border-left:3px solid var(--sage);
+    padding:15px;
+    font-size:16px;
+    line-height:1.85;
+    margin-bottom:18px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position:sticky;
+    top:105px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:16px;
+    padding:17px;
+    box-shadow:var(--shadow);
+    max-height:calc(100vh - 120px);
+    overflow:auto;
+}
+
+.sidebar h3 {
+    font-size:18px;
+    margin:8px 0 15px;
+}
+
+.map-group {
+    border-bottom:1px solid var(--border);
+    margin-bottom:10px;
+    padding-bottom:10px;
+}
+
+.map-label {
+    font-size:11px;
+    font-weight:700;
+    color:var(--muted);
+    margin-bottom:6px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.map-grid {
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:5px;
+}
+
+.qnav {
+    height:33px;
+    display:grid;
+    place-items:center;
+    position:relative;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:6px;
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted);
+}
+
+.qnav.answered {
+    background:var(--mint);
+    color:var(--forest);
+    border-color:#BDD1C0;
+}
+
+.qnav.current {
+    box-shadow:inset 0 0 0 2px var(--green);
+}
+
+.qnav.flagged::after {
+    content:"";
+    position:absolute;
+    top:2px;
+    right:2px;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--gold);
+}
+
+.legend {
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    color:var(--muted);
+    font-size:10px;
+    margin-bottom:15px;
+}
+
+.legend span {
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.legend-dot {
+    width:10px;
+    height:10px;
+    border:1px solid var(--border);
+    border-radius:3px;
+}
+
+.save-note {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    font-size:11px;
+    color:var(--muted);
+    margin-top:12px;
+}
+
+.save-note .icon {
+    width:14px;
+    height:14px;
+}
+
+.controls {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:21px 28px;
+    border-top:1px solid var(--border);
+    background:#FCFDFC;
+}
+
+/* RESULTS */
+
+.results-hero {
+    background:var(--forest);
+    color:white;
+    border-radius:23px;
+    padding:35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:25px;
+    margin:20px 0 24px;
+}
+
+.results-hero h1 {
+    font-size:40px;
+    color:white;
+    margin:10px 0;
+    letter-spacing:-1.2px;
+}
+
+.results-hero .eyebrow {color:#B9D6C4}
+
+.results-hero p {
+    color:#D5E5D9;
+    margin-bottom:0;
+    font-size:16px;
+}
+
+.result-ring {
+    width:150px;
+    height:150px;
+    position:relative;
+    flex-shrink:0;
+}
+
+.result-ring svg {
+    width:100%;
+    height:100%;
+    transform:rotate(-90deg);
+}
+
+.result-ring-text {
+    position:absolute;
+    inset:0;
+    display:grid;
+    place-content:center;
+    text-align:center;
+}
+
+.result-ring-text strong {
+    font-size:33px;
+    line-height:1.4;
+}
+
+.result-ring-text span {
+    color:#C4D9CB;
+    font-size:12px;
+}
+
+.result-metrics {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin-bottom:23px;
+}
+
+.result-metric {
+    padding:22px;
+    border:1px solid var(--border);
+    background:white;
+    border-radius:14px;
+}
+
+.result-metric span {
+    font-size:14px;
+    color:var(--muted);
+}
+
+.result-metric strong {
+    display:block;
+    font-family:'Manrope',sans-serif;
+    font-size:30px;
+    font-weight:800;
+    color:var(--forest);
+}
+
+.results-panel {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:27px;
+    margin-bottom:23px;
+}
+
+.results-panel h2 {
+    font-size:30px;
+    letter-spacing:-.7px;
+    margin:8px 0 18px;
+}
+
+.score-row {
+    display:grid;
+    grid-template-columns:220px 1fr 65px;
+    align-items:center;
+    gap:15px;
+    font-size:15px;
+    margin:16px 0;
+}
+
+.score-track {
+    height:10px;
+    background:var(--soft);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.score-fill {
+    height:100%;
+    background:var(--green);
+    border-radius:20px;
+}
+
+/* CAE CALCULATOR */
+
+.calculator {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:20px;
+    overflow:hidden;
+    margin:25px 0;
+    box-shadow:var(--shadow);
+}
+
+.calculator-heading {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:var(--soft);
+    border-bottom:1px solid var(--border);
+    padding:26px;
+}
+
+.calculator-icon {
+    width:55px;
+    height:55px;
+    background:var(--forest);
+    color:white;
+    display:grid;
+    place-items:center;
+    border-radius:14px;
+    flex-shrink:0;
+}
+
+.calculator-icon .icon {
+    width:29px;
+    height:29px;
+}
+
+.calculator-heading h2 {
+    font-size:29px;
+    margin:5px 0;
+}
+
+.calculator-heading p {
+    font-size:14px;
+    color:var(--muted);
+    margin:0;
+}
+
+.calculator-content {padding:27px}
+
+.calc-section {margin-bottom:34px}
+
+.calc-title {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:17px;
+}
+
+.calc-title h3 {
+    font-size:24px;
+    margin:0;
+}
+
+.target-badge {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:12px;
+    font-weight:800;
+    padding:7px 13px;
+    border-radius:30px;
+}
+
+.target-badge.pass {
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.target-badge.fail {
+    background:var(--danger-bg);
+    color:var(--danger);
+}
+
+.calc-table-wrap {
+    border:1px solid var(--border);
+    border-radius:11px;
+    overflow:auto;
+}
+
+.calc-table {
+    width:100%;
+    min-width:610px;
+    border-collapse:collapse;
+}
+
+.calc-table th {
+    background:var(--forest);
+    color:white;
+    text-align:center;
+    padding:17px 13px;
+    font-size:17px;
+    border-right:1px solid #698A7C;
+}
+
+.calc-table th span {
+    display:block;
+    color:#C4DACB;
+    font-weight:500;
+    font-size:12px;
+}
+
+.calc-table td {
+    background:var(--soft);
+    text-align:center;
+    padding:22px 13px;
+    border-right:1px solid var(--border);
+    font-family:'Manrope',sans-serif;
+    color:var(--forest);
+    font-size:24px;
+    font-weight:800;
+}
+
+.calc-table td.pass {
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.calc-table td.fail {
+    background:var(--danger-bg);
+    color:var(--danger);
+}
+
+.calc-caption {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:9px;
+    color:var(--muted);
+    font-size:14px;
+    margin-top:12px;
+}
+
+.target-track {
+    height:12px;
+    border-radius:20px;
+    background:var(--mint);
+    position:relative;
+    margin-top:23px;
+}
+
+.target-fill {
+    height:100%;
+    border-radius:20px;
+}
+
+.target-fill.pass {background:var(--success)}
+.target-fill.fail {background:#C46A63}
+
+.target-marker {
+    position:absolute;
+    width:3px;
+    height:24px;
+    top:-6px;
+    background:#B68B3B;
+    border-radius:3px;
+}
+
+.target-scale {
+    display:flex;
+    justify-content:space-between;
+    position:relative;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:9px;
+}
+
+.target-scale .middle {
+    position:absolute;
+    transform:translateX(-50%);
+    color:var(--amber);
+    font-weight:800;
+}
+
+.calc-summary {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:23px;
+    background:var(--gold-soft);
+    border:1px solid #E9D7B3;
+    border-radius:14px;
+}
+
+.calc-summary.pass {
+    background:var(--success-bg);
+    border-color:#CDE5D2;
+}
+
+.calc-summary h3 {
+    font-size:23px;
+    margin:0 0 8px;
+}
+
+.calc-summary p {
+    margin:0;
+    font-size:15px;
+}
+
+.calc-disclaimer {
+    color:var(--muted);
+    font-size:13px;
+    margin:22px 0 0;
+}
+
+/* DETAILED FEEDBACK */
+
+.feedback-toolbar {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-wrap:wrap;
+    margin:20px 0 26px;
+}
+
+.filter {
+    background:white;
+    border:1px solid var(--border);
+    color:var(--muted);
+    padding:9px 15px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:700;
+}
+
+.filter.active {
+    background:var(--forest);
+    color:white;
+    border-color:var(--forest);
+}
+
+.feedback-part-title {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:var(--forest);
+    color:white;
+    border-radius:12px;
+    padding:19px 23px;
+    font-size:24px;
+    font-weight:800;
+    margin:35px 0 22px;
+}
+
+.feedback-card {
+    border:1px solid var(--border);
+    border-left:5px solid var(--success);
+    background:white;
+    border-radius:13px;
+    overflow:hidden;
+    margin-bottom:23px;
+}
+
+.feedback-card.incorrect {border-left-color:var(--danger)}
+.feedback-card.partial {border-left-color:var(--gold)}
+.feedback-card.unanswered {border-left-color:#A5AFA7}
+
+.feedback-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    background:var(--success-bg);
+    padding:19px 23px;
+}
+
+.feedback-head strong {
+    font-family:'Manrope',sans-serif;
+    font-size:21px;
+    font-weight:800;
+}
+
+.incorrect .feedback-head {background:var(--danger-bg)}
+.partial .feedback-head {background:var(--gold-soft)}
+.unanswered .feedback-head {background:#F1F3F0}
+
+.feedback-status {
+    color:var(--success);
+    font-size:13px;
+    font-weight:800;
+}
+
+.incorrect .feedback-status {color:var(--danger)}
+.partial .feedback-status {color:var(--amber)}
+.unanswered .feedback-status {color:var(--muted)}
+
+.feedback-body {padding:24px}
+
+.feedback-context {
+    font-size:17px;
+    font-weight:700;
+}
+
+.answer-comparison {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:13px;
+    margin:19px 0;
+}
+
+.answer-box {
+    border:1px solid var(--border);
+    background:var(--soft);
+    padding:16px;
+    border-radius:9px;
+    font-size:17px;
+    overflow-wrap:anywhere;
+}
+
+.answer-box.right {
+    background:var(--success-bg);
+    border-color:#C9E5D0;
+    color:var(--success);
+}
+
+.answer-box.wrong {
+    background:var(--danger-bg);
+    border-color:#EECACA;
+    color:var(--danger);
+}
+
+.answer-box.partial-answer {
+    background:var(--gold-soft);
+    color:var(--amber);
+}
+
+.answer-box label {
+    display:block;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:6px;
+}
+
+.answer-box strong {
+    font-size:18px;
+    font-weight:800;
+}
+
+.explanation {
+    font-size:17px;
+    line-height:1.85;
+    margin-bottom:17px;
+}
+
+.explanation h4 {
+    font-size:19px;
+    margin:19px 0 9px;
+}
+
+.evidence {
+    background:#F8F9F5;
+    border-left:3px solid var(--sage);
+    padding:16px 19px;
+    font-size:16px;
+    line-height:1.85;
+    margin:17px 0;
+}
+
+.distractor {
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    border-bottom:1px solid var(--border);
+    padding:13px 0;
+    font-size:16px;
+    line-height:1.8;
+}
+
+.distractor:last-child {border-bottom:none}
+
+.distractor-letter {
+    width:31px;
+    height:31px;
+    flex-shrink:0;
+    border-radius:6px;
+    display:grid;
+    place-items:center;
+    background:var(--danger-bg);
+    color:var(--danger);
+    font-weight:800;
+}
+
+.distractor.correct-option .distractor-letter {
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.spanish-support {
+    background:var(--gold-soft);
+    color:#795C29;
+    font-size:15px;
+    line-height:1.8;
+    padding:15px 17px;
+    border-radius:9px;
+    margin-top:17px;
+}
+
+.result-actions {
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin:22px 0;
+}
+
+/* DIALOG AND FOOTER */
+
+dialog {
+    width:min(560px,92vw);
+    color:var(--ink);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px;
+    box-shadow:0 20px 80px rgba(16,45,38,.2);
+}
+
+dialog::backdrop {
+    background:rgba(16,45,38,.55);
+    backdrop-filter:blur(4px);
+}
+
+.dialog-icon {
+    width:50px;
+    height:50px;
+    background:var(--gold-soft);
+    color:var(--amber);
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    margin-bottom:17px;
+}
+
+.dialog-actions {
+    display:flex;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:22px;
+}
+
+.notice {
+    background:var(--gold-soft);
+    border:1px solid #E8D7B7;
+    border-radius:11px;
+    color:var(--amber);
+    padding:16px;
+    margin:17px 0;
+    font-size:14px;
+}
+
+.footer {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:25px 4%;
+    border-top:1px solid var(--border);
+    background:white;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.footer strong {color:var(--forest)}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px) {
+
+    .workspace {
+        grid-template-columns:minmax(0,1fr) 220px;
+    }
+
+    .split {grid-template-columns:1fr}
+
+    .reading-panel {max-height:65vh}
+
+    .example-options {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:900px) {
+
+    .workspace {grid-template-columns:1fr}
+
+    .sidebar {
+        position:static;
+        max-height:none;
+        overflow:visible;
+    }
+
+    .map-group {
+        display:inline-block;
+        width:23%;
+        vertical-align:top;
+        margin:1%;
+        padding:5px;
+    }
+
+    .map-grid {
+        grid-template-columns:repeat(4,1fr);
+    }
+
+    .status-strip,
+    .result-metrics {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .cambridge-logo,
+    .avatar,
+    .header-return-label {
+        display:none;
+    }
+
+    .hero-vector {width:180px}
+
+}
+
+@media(max-width:600px) {
+
+    body {font-size:16px}
+
+    .header-inner {padding:10px 3%;gap:8px}
+
+    .brand-name {font-size:13px}
+    .brand-sub {display:none}
+
+    .brand-logo {
+        width:33px;
+        height:33px;
+    }
+
+    .header-right {gap:5px}
+
+    .timer {padding:6px 9px}
+
+    .timer-value {font-size:18px}
+
+    .timer .icon {display:none}
+
+    .hero {padding:23px}
+    .hero-vector {display:none}
+
+    .part-header,
+    .part-content,
+    .controls {
+        padding:18px;
+    }
+
+    .part-header h2 {font-size:22px}
+
+    .instructions {font-size:15px;padding:15px}
+
+    .passage {font-size:17px}
+
+    .reading-panel {
+        padding:16px;
+        max-height:58vh;
+    }
+
+    .status-item {padding:12px;gap:8px}
+
+    .status-value {font-size:19px}
+    .status-label {font-size:11px}
+
+    .status-icon {
+        width:33px;
+        height:33px;
+    }
+
+    .map-group {width:47%}
+
+    .wf-header,
+    .wf-row {
+        grid-template-columns:minmax(0,1fr) 105px;
+    }
+
+    .wf-header div {
+        padding:11px;
+        font-size:10px;
+    }
+
+    .wf-text {
+        font-size:16px;
+        padding:9px 12px;
+    }
+
+    .wf-root-cell {padding:5px}
+
+    .wf-root {
+        font-size:12px;
+        padding:8px 4px;
+    }
+
+    .gap-input {
+        width:125px;
+        font-size:15px;
+    }
+
+    .gap-select {
+        max-width:165px;
+        font-size:15px;
+    }
+
+    .example {padding:17px}
+    .example-option {font-size:14px;padding:10px}
+
+    .sheet-letter {
+        min-width:22px;
+        height:32px;
+        font-size:14px;
+    }
+
+    .keyword {font-size:20px}
+
+    .results-hero {
+        flex-direction:column;
+        align-items:flex-start;
+        padding:23px;
+    }
+
+    .results-hero h1 {font-size:32px}
+
+    .result-metric {padding:15px}
+
+    .result-metric strong {font-size:23px}
+
+    .results-panel {padding:18px}
+
+    .score-row {
+        grid-template-columns:115px 1fr 45px;
+        gap:8px;
+        font-size:12px;
+    }
+
+    .answer-comparison {grid-template-columns:1fr}
+
+    .feedback-part-title {
+        font-size:20px;
+        padding:15px;
+    }
+
+    .feedback-head strong {font-size:18px}
+
+    .feedback-body {padding:18px}
+
+    .calculator-heading,
+    .calculator-content {
+        padding:18px;
+    }
+
+    .calculator-heading h2 {font-size:23px}
+
+    .calc-summary {
+        padding:17px;
+        align-items:flex-start;
+    }
+
+    .calc-summary h3 {font-size:19px}
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    * {
+        scroll-behavior:auto!important;
+        transition:none!important;
+    }
+
+}
+
+@media print {
+
+    .header,.footer,.feedback-toolbar,
+    .result-actions,#examView,.breadcrumb {
+        display:none!important;
+    }
+
+    body {background:white}
+
+    .feedback-card,
+    .calc-section {
+        break-inside:avoid;
+    }
+
+    .calc-table {min-width:0}
+
+    * {
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SVG VECTOR LIBRARY -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+style="position:absolute;width:0;height:0;overflow:hidden"
+aria-hidden="true">
+
+<symbol id="i-clock" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l4 2"/>
+</symbol>
+
+<symbol id="i-book" viewBox="0 0 24 24">
+<path d="M12 6C9 3 5 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/>
+</symbol>
+
+<symbol id="i-check" viewBox="0 0 24 24">
+<path d="m5 12 4 4L19 6"/>
+</symbol>
+
+<symbol id="i-check-circle" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="m8 12 3 3 5-6"/>
+</symbol>
+
+<symbol id="i-arrow" viewBox="0 0 24 24">
+<path d="M4 12h15m-6-6 6 6-6 6"/>
+</symbol>
+
+<symbol id="i-back" viewBox="0 0 24 24">
+<path d="M20 12H5m6-6-6 6 6 6"/>
+</symbol>
+
+<symbol id="i-chevron" viewBox="0 0 24 24">
+<path d="m9 5 7 7-7 7"/>
+</symbol>
+
+<symbol id="i-home" viewBox="0 0 24 24">
+<path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/>
+</symbol>
+
+<symbol id="i-flag" viewBox="0 0 24 24">
+<path d="M5 21V3m0 1c5-4 9 4 15 0v11c-6 4-10-4-15 0"/>
+</symbol>
+
+<symbol id="i-info" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 11v6m0-10v.1"/>
+</symbol>
+
+<symbol id="i-target" viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="9"/>
+<circle cx="12" cy="12" r="5"/>
+<circle cx="12" cy="12" r="1"/>
+</symbol>
+
+<symbol id="i-layers" viewBox="0 0 24 24">
+<path d="m12 2 10 6-10 6L2 8Zm-10 11 10 6 10-6M2 18l10 6 10-6"/>
+</symbol>
+
+<symbol id="i-save" viewBox="0 0 24 24">
+<path d="M4 3h13l4 4v14H3V3Zm3 0v7h10V3M7 21v-7h10v7"/>
+</symbol>
+
+<symbol id="i-chart" viewBox="0 0 24 24">
+<path d="M3 3v18h18M7 16v-5m5 5V6m5 10V9"/>
+</symbol>
+
+<symbol id="i-repeat" viewBox="0 0 24 24">
+<path d="m17 2 4 4-4 4M3 10V8a2 2 0 0 1 2-2h16M7 22l-4-4 4-4m14 0v2a2 2 0 0 1-2 2H3"/>
+</symbol>
+
+<symbol id="i-print" viewBox="0 0 24 24">
+<path d="M7 8V3h10v5M7 17H3V8h18v9h-4M7 14h10v7H7Z"/>
+</symbol>
+
+<symbol id="i-message" viewBox="0 0 24 24">
+<path d="M21 11a9 9 0 0 1-9 9 10 10 0 0 1-4-.8L3 21l1.7-5A9 9 0 1 1 21 11Z"/>
+<path d="M8 9h8m-8 4h5"/>
+</symbol>
+
+<symbol id="i-calculator" viewBox="0 0 24 24">
+<rect x="4" y="2" width="16" height="20" rx="3"/>
+<rect x="7" y="5" width="10" height="4" rx="1"/>
+<path d="M8 13h1m6 0h1M8 17h1m6 0h1"/>
+</symbol>
+
+<symbol id="i-key" viewBox="0 0 24 24">
+<circle cx="8" cy="8" r="4"/>
+<path d="m11 11 9 9m-4-4 3-3m-6 0 3-3"/>
+</symbol>
+
+<symbol id="i-example" viewBox="0 0 24 24">
+<rect x="4" y="3" width="16" height="18" rx="3"/>
+<path d="M8 8h8M8 12h5m-4 4 2 2 5-5"/>
+</symbol>
+
+</svg>
+
+<header class="header">
+
+<div class="header-inner">
+
+    <div class="brand">
+
+        <img class="brand-logo"
+        src="https://drive.google.com/thumbnail?id=1EksYLoHp7voak-Ka3Y3txyiGM15DMPTP&sz=w300"
+        alt="JM ELT Solutions"
+        onerror="this.hidden=true">
+
+        <div>
+            <div class="brand-name">JM ELT Solutions</div>
+            <div class="brand-sub">C1 ADVANCED · PRACTICE MODE</div>
+        </div>
+
+    </div>
+
+    <div class="header-right">
+
+        <img class="cambridge-logo"
+        src="https://drive.google.com/thumbnail?id=1sd7nJwtvyEzuKaK5YTxKARFjM7dS8TGg&sz=w200"
+        alt="Cambridge English"
+        onerror="this.hidden=true">
+
+        <div class="timer">
+
+            <svg class="icon"><use href="#i-clock"/></svg>
+
+            <div>
+                <div class="timer-label">Elapsed time</div>
+                <div id="timer" class="timer-value">00:00:00</div>
+            </div>
+
+        </div>
+
+        <a href="./index.html#library"
+        id="returnLink" class="btn btn-outline">
+
+            <svg class="icon"><use href="#i-home"/></svg>
+            <span class="header-return-label">Practice Hub</span>
+
+        </a>
+
+        <img class="avatar"
+        src="https://drive.google.com/thumbnail?id=1yd8aHZpgwj1mJXKaP8zldJIZAwGTiIor&sz=w200"
+        alt="Dr. Jesús Miguel Lima E."
+        onerror="this.hidden=true">
+
+    </div>
+
+</div>
+
+<div class="top-progress">
+    <div class="top-progress-fill" id="topProgress"></div>
+</div>
+
+</header>
+
+<main class="shell">
+
+<div id="accessError" class="notice" hidden></div>
+<div id="storageNotice" class="notice" hidden>
+Your progress could not be saved. Please check your browser storage.
+</div>
+
+<section id="examView" hidden>
+
+<nav class="breadcrumb">
+
+    <a href="./index.html#hub">Practice Hub</a>
+
+    <svg class="icon"><use href="#i-chevron"/></svg>
+
+    <a href="./index.html#library">Reading &amp; Use of English</a>
+
+    <svg class="icon"><use href="#i-chevron"/></svg>
+
+    <strong>Mock 01</strong>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">Cambridge C1 Advanced · Paper 01</div>
+
+        <h1>Reading &amp; Use of English</h1>
+
+        <p>Practice Mock 01 · <span id="studentName"></span></p>
+
+        <div class="hero-chips">
+
+            <span class="hero-chip">
+                <svg class="icon"><use href="#i-clock"/></svg>
+                No time limit
+            </span>
+
+            <span class="hero-chip">
+                <svg class="icon"><use href="#i-message"/></svg>
+                Detailed feedback after submission
+            </span>
+
+            <span class="hero-chip">
+                <svg class="icon"><use href="#i-layers"/></svg>
+                Eight parts
+            </span>
+
+        </div>
+
+    </div>
+
+    <svg class="hero-vector" viewBox="0 0 290 170"
+    aria-hidden="true">
+
+        <circle cx="160" cy="85" r="77" fill="#285345"/>
+
+        <circle cx="160" cy="85" r="65"
+        fill="none" stroke="#709985"
+        stroke-dasharray="3 7"/>
+
+        <rect x="40" y="25" width="150" height="120"
+        rx="12" fill="#E5EFE8"/>
+
+        <rect x="53" y="38" width="124" height="11"
+        rx="3" fill="#83A694"/>
+
+        <g stroke="#AEC8B6" stroke-width="5"
+        stroke-linecap="round">
+
+            <path d="M54 64h100M54 78h110M54 92h82M54 106h96"/>
+
+        </g>
+
+        <g transform="translate(161 80)">
+
+            <rect width="80" height="70" rx="13" fill="white"/>
+
+            <circle cx="40" cy="29" r="20" fill="#E5EFE8"/>
+
+            <path d="m30 29 7 7 13-15"
+            fill="none" stroke="#376B59"
+            stroke-width="3.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+            <path d="M20 56h40"
+            stroke="#83A694" stroke-width="4"
+            stroke-linecap="round"/>
+
+        </g>
+
+        <g stroke="#E6B968" stroke-width="2">
+
+            <path d="M250 18v18m-9-9h18"/>
+            <path d="M20 115v16m-8-8h16"/>
+
+        </g>
+
+        <circle cx="220" cy="53" r="4" fill="#E6B968"/>
+
+        <circle cx="28" cy="51" r="3" fill="#83A694"/>
+
+    </svg>
+
+</section>
+
+<div class="status-strip">
+
+    <div class="status-item">
+
+        <div class="status-icon">
+            <svg class="icon"><use href="#i-check-circle"/></svg>
+        </div>
+
+        <div>
+            <div class="status-value" id="answeredValue">0/56</div>
+            <div class="status-label">Answered</div>
+        </div>
+
+    </div>
+
+    <div class="status-item">
+
+        <div class="status-icon">
+            <svg class="icon"><use href="#i-layers"/></svg>
+        </div>
+
+        <div>
+            <div class="status-value" id="partValue">1/8</div>
+            <div class="status-label">Current part</div>
+        </div>
+
+    </div>
+
+    <div class="status-item">
+
+        <div class="status-icon">
+            <svg class="icon"><use href="#i-flag"/></svg>
+        </div>
+
+        <div>
+            <div class="status-value" id="flaggedValue">0</div>
+            <div class="status-label">Review later</div>
+        </div>
+
+    </div>
+
+    <div class="status-item">
+
+        <div class="status-icon">
+            <svg class="icon"><use href="#i-target"/></svg>
+        </div>
+
+        <div>
+            <div class="status-value">78</div>
+            <div class="status-label">Available marks</div>
+        </div>
+
+    </div>
+
+</div>
+
+<nav id="partTabs" class="part-tabs" aria-label="Exam parts"></nav>
+
+<div class="workspace">
+
+    <article class="exam-card">
+
+        <div id="partHeader" class="part-header"></div>
+
+        <div id="partContent" class="part-content"></div>
+
+        <div class="controls">
+
+            <button id="previousBtn" class="btn btn-outline">
+                <svg class="icon"><use href="#i-back"/></svg>
+                Previous Part
+            </button>
+
+            <span id="partCounter" class="muted small"></span>
+
+            <button id="nextBtn" class="btn btn-primary">
+                Next Part
+                <svg class="icon"><use href="#i-arrow"/></svg>
+            </button>
+
+            <button id="finalBtn" class="btn btn-primary" hidden>
+                Submit Practice
+                <svg class="icon"><use href="#i-check"/></svg>
+            </button>
+
+        </div>
+
+    </article>
+
+    <aside class="sidebar">
+
+        <div class="eyebrow">Your progress</div>
+
+        <h3>Question Navigator</h3>
+
+        <div class="legend">
+
+            <span>
+                <i class="legend-dot" style="background:var(--mint)"></i>
+                Answered
+            </span>
+
+            <span>
+                <i class="legend-dot" style="background:white"></i>
+                Pending
+            </span>
+
+            <span>
+                <i class="legend-dot" style="background:var(--gold)"></i>
+                Review later
+            </span>
+
+        </div>
+
+        <div id="questionMap"></div>
+
+        <button id="submitBtn" class="btn btn-primary btn-full">
+            <svg class="icon"><use href="#i-check-circle"/></svg>
+            Finish Practice
+        </button>
+
+        <div class="save-note">
+
+            <svg class="icon"><use href="#i-save"/></svg>
+
+            <span id="saveStatus">Progress saved locally</span>
+
+        </div>
+
+    </aside>
+
+</div>
+
+</section>
+
+<!-- RESULTS -->
+
+<section id="resultsView" hidden>
+
+    <div class="results-hero">
+
+        <div>
+
+            <div class="eyebrow">Practice Mock 01 · Results</div>
+
+            <h1>Practice completed.</h1>
+
+            <p id="resultStudent"></p>
+
+            <p>Review your answers and understand every mistake.</p>
+
+        </div>
+
+        <div class="result-ring">
+
+            <svg viewBox="0 0 150 150" aria-hidden="true">
+
+                <circle cx="75" cy="75" r="64"
+                stroke="#4F7967" stroke-width="8" fill="none"/>
+
+                <circle id="resultCircle" cx="75" cy="75" r="64"
+                stroke="#E6B968" stroke-width="8"
+                stroke-linecap="round" fill="none"
+                stroke-dasharray="402.124"
+                stroke-dashoffset="402.124"/>
+
+            </svg>
+
+            <div class="result-ring-text">
+                <strong id="resultPercent">0%</strong>
+                <span>Marks achieved</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="resultMetrics" class="result-metrics"></div>
+
+    <div id="calculatorMount"></div>
+
+    <div class="results-panel">
+
+        <div class="eyebrow">Performance analysis</div>
+
+        <h2>Results by part</h2>
+
+        <div id="partScores"></div>
+
+    </div>
+
+    <div class="results-panel">
+
+        <div class="eyebrow">Learning review</div>
+
+        <h2>Detailed Answer Feedback</h2>
+
+        <p class="muted">
+
+            Grammar, vocabulary, contextual meaning, textual evidence
+            and individual explanations for each available answer option.
+
+        </p>
+
+        <div class="feedback-toolbar">
+
+            <button class="filter active" data-filter="all">
+                All answers
+            </button>
+
+            <button class="filter" data-filter="correct">
+                Correct
+            </button>
+
+            <button class="filter" data-filter="incorrect">
+                Incorrect
+            </button>
+
+            <button class="filter" data-filter="partial">
+                Partial credit
+            </button>
+
+            <button class="filter" data-filter="unanswered">
+                Unanswered
+            </button>
+
+        </div>
+
+        <div id="feedbackContainer"></div>
+
+    </div>
+
+    <div class="result-actions">
+
+        <a href="./index.html#library" class="btn btn-primary">
+            <svg class="icon"><use href="#i-home"/></svg>
+            Return to Practice Library
+        </a>
+
+        <button id="printBtn" class="btn btn-outline">
+            <svg class="icon"><use href="#i-print"/></svg>
+            Print / Save Report
+        </button>
+
+        <button id="retakeBtn" class="btn btn-outline">
+            <svg class="icon"><use href="#i-repeat"/></svg>
+            Retake Mock
+        </button>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+
+    <div>
+        <strong>JM ELT Solutions</strong><br>
+        English Learning &amp; Assessment
+    </div>
+
+    <div>
+        Platform developed by<br>
+        <strong>Dr. Jesús Miguel Lima E.</strong>
+    </div>
+
+    <div>
+        Independent practice platform.<br>
+        Not affiliated with or endorsed by Cambridge.
+    </div>
+
+</footer>
+
+<dialog id="submitDialog">
+
+    <div class="dialog-icon">
+        <svg class="icon"><use href="#i-info"/></svg>
+    </div>
+
+    <h2>Ready to finish?</h2>
+
+    <p id="submitSummary"></p>
+
+    <p class="small muted">
+        Your elapsed-time counter will stop. Your answers will be graded
+        and your detailed performance report will become available.
+    </p>
+
+    <div class="dialog-actions">
+
+        <button id="cancelSubmit" class="btn btn-outline">
+            Continue Reviewing
+        </button>
+
+        <button id="confirmSubmit" class="btn btn-primary">
+            Submit &amp; View Results
+        </button>
+
+    </div>
+
+</dialog>
+
+<script>
+
+"use strict";
+
+/* ======================================================
+   JM ELT SOLUTIONS
+   C1 ADVANCED PRACTICE MOCK 01
+   COMPLETE REVISED EDITION
+   ====================================================== */
+
+const STORAGE_KEY = "jm_elt_c1_practice_v1";
+
+const MOCK_ID = "1";
+
+const TOTAL_QUESTIONS = 56;
+
+const MAX_MARKS = 78;
+
+const READING_TARGET = 32;
+
+const UOE_TARGET = 16;
+
+const LETTERS = ["A","B","C","D","E","F","G"];
+
+const PARTS = [
+
+    {id:1,name:"Multiple-Choice Cloze",short:"MC Cloze",from:1,to:8,max:8},
+
+    {id:2,name:"Open Cloze",short:"Open Cloze",from:9,to:16,max:8},
+
+    {id:3,name:"Word Formation",short:"Word Formation",from:17,to:24,max:8},
+
+    {id:4,name:"Key Word Transformations",short:"Transformations",from:25,to:30,max:12},
+
+    {id:5,name:"Multiple-Choice Reading",short:"Reading MC",from:31,to:36,max:12},
+
+    {id:6,name:"Cross-Text Multiple Matching",short:"Cross-Text",from:37,to:40,max:8},
+
+    {id:7,name:"Gapped Text",short:"Gapped Text",from:41,to:46,max:12},
+
+    {id:8,name:"Multiple Matching",short:"Matching",from:47,to:56,max:10}
+
+];
+
+const Q = {};
+
+/* ======================================================
+   ORIGINAL INSTRUCTIONS
+   ====================================================== */
+
+const INSTRUCTIONS = {
+
+1: `For questions <strong>1–8</strong>, read the text below and decide which answer (A, B, C or D) best fits each gap. There is an example at the beginning (0).<br><br>Mark your answers on the separate answer sheet.`,
+
+2: `For questions <strong>9–16</strong>, read the text below and think of the word which best fits each gap. Use only <strong>one word</strong> in each gap. There is an example at the beginning (0).<br><br>Write your answers <strong>IN CAPITAL LETTERS</strong> on the separate answer sheet.`,
+
+3: `For questions <strong>17–24</strong>, read the text below. Use the word given in capitals at the end of some of the lines to form a word that fits in the gap in the same line. There is an example at the beginning (0).<br><br>Write your answers <strong>IN CAPITAL LETTERS</strong> on the separate answer sheet.`,
+
+4: `For questions <strong>25–30</strong>, complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given. You must use between <strong>three and six words</strong>, including the word given. Here is an example (0).`,
+
+5: `You are going to read an extract from a novel. For questions <strong>31–36</strong>, choose the answer (A, B, C or D) which you think fits best according to the text.<br><br>Mark your answers on the separate answer sheet.`,
+
+6: `You are going to read four extracts from online articles about sports psychology. For questions <strong>37–40</strong>, choose from the extracts A–D. The extracts may be chosen more than once.<br><br>Mark your answers on the separate answer sheet.`,
+
+7: `You are going to read a newspaper article about a new trend in the travel and tourism industry. Six paragraphs have been removed from the article. Choose from the paragraphs A–G the one which fits each gap (41–46). There is one extra paragraph which you do not need to use.<br><br>Mark your answers on the separate answer sheet.`,
+
+8: `You are going to read an article about scientific interpretations of modern art. For questions <strong>47–56</strong>, choose from the sections (A–D). The sections may be chosen more than once.<br><br>Mark your answers on the separate answer sheet.`
+
+};
+
+/* ======================================================
+   QUESTION DATABASE HELPERS
+   ====================================================== */
+
+function mc(n,stem,options,key,why,reasons,es,evidence="") {
+
+    Q[n] = {
+        n,stem,options,key,why,reasons,es,evidence,
+        type:"choice"
+    };
+
+}
+
+function openQuestion(n,stem,keys,why,es,root="") {
+
+    Q[n] = {
+        n,stem,keys,why,es,root,
+        type:"open"
+    };
+
+}
+
+function transform(n,original,keyword,before,after,variants,why,es) {
+
+    Q[n] = {
+        n,original,keyword,before,after,variants,why,es,
+        type:"transform"
+    };
+
+}
+
+/* ======================================================
+   PART 1 — MULTIPLE-CHOICE CLOZE
+   ====================================================== */
+
+const P1_TEXT = [
+
+`A recent study suggests that being promoted isn’t just good for your bank {{0}}, it’s also good for your health. Researchers found that those who work in jobs with better promotion {{1}} are less likely to develop serious illnesses. Specifically, those working in departments with double the average promotion {{2}} had a twenty percent better chance of escaping serious illness.`,
+
+`The researchers {{3}} into account factors such as family background, pre-existing medical conditions and educational level. {{4}}, they could be confident that the lower occurrences of illness were not simply due to a healthier or more {{5}} upbringing.`,
+
+`The results seem to {{6}} earlier studies showing that people who win prestigious awards, such as an Oscar or Nobel Prize during their career, have a tendency to outlive those who are less fortunate. As the author of the report says, ‘When our findings are put together with the large body of other {{7}} literature, there is little {{8}} that achieving a higher position at work is good for the health.’`
+
+];
+
+mc(
+1,
+"better promotion ...",
+["forecasts","advances","predictions","prospects"],
+"D",
+"Promotion prospects is an established collocation referring to opportunities or the likelihood of professional advancement.",
+[
+"Forecasts are estimates of future developments based on available information. They are not professional opportunities.",
+"Advances describe developments or progress that has occurred, rather than the possibility of future promotion.",
+"Predictions are statements about what is expected to happen.",
+"Prospects expresses future possibilities and forms the natural collocation promotion prospects."
+],
+"Promotion prospects = posibilidades de ascenso profesional."
+);
+
+mc(
+2,
+"double the average promotion ...",
+["scale","rate","degree","ratio"],
+"B",
+"Rate describes the frequency with which an event occurs. Promotion rate refers to how frequently employees receive promotions.",
+[
+"Scale refers to size, range or a measurement system.",
+"Rate is the conventional term for frequency of occurrence.",
+"Degree refers to the extent or level of a quality.",
+"Ratio compares quantities explicitly. Promotion rate is the established expression here."
+],
+"Promotion rate = tasa de ascensos."
+);
+
+mc(
+3,
+"... into account",
+["set","took","put","made"],
+"B",
+"Take something into account is a fixed expression meaning to consider relevant information before making a judgement.",
+[
+"Set into account is not the established English expression.",
+"Took is the past form of take and completes the correct collocation.",
+"Put into account is not the required idiomatic expression.",
+"Made into account is grammatically and idiomatically inappropriate."
+],
+"Take into account = tener en cuenta."
+);
+
+mc(
+4,
+"... , they could be confident",
+["Anyway","Moreover","Consequently","Admittedly"],
+"C",
+"Consequently introduces a logical result. Taking relevant variables into account enabled the researchers to be more confident about their findings.",
+[
+"Anyway indicates a return to a topic or dismissal of a previous consideration.",
+"Moreover introduces additional supporting information rather than a specific consequence.",
+"Consequently establishes the cause-and-effect relationship required by the passage.",
+"Admittedly introduces a concession or acknowledgement of a possible objection."
+],
+"Consequently = por consiguiente, en consecuencia."
+);
+
+mc(
+5,
+"a healthier or more ... upbringing",
+["privileged","preferred","entitled","honoured"],
+"A",
+"Privileged upbringing describes childhood circumstances involving social, economic or educational advantages.",
+[
+"Privileged naturally modifies upbringing and refers to advantageous circumstances.",
+"Preferred means favoured or selected over another alternative.",
+"Entitled refers to having a right or expecting special treatment.",
+"Honoured describes someone who has received recognition or respect."
+],
+"Privileged upbringing = crianza en condiciones privilegiadas."
+);
+
+mc(
+6,
+"... earlier studies",
+["call for","go over","back up","lead to"],
+"C",
+"Back up means to support or corroborate an existing claim with further evidence.",
+[
+"Call for means require or demand.",
+"Go over means review or examine something.",
+"Back up means support, confirm or corroborate.",
+"Lead to means cause or result in something. The earlier studies already existed."
+],
+"Back up a claim = respaldar una afirmación."
+);
+
+mc(
+7,
+"other ... literature",
+["related","combined","referred","incorporated"],
+"A",
+"Related literature refers to academic publications dealing with the same subject or a closely connected field.",
+[
+"Related expresses the necessary connection between the publications and the study.",
+"Combined describes material that has been merged.",
+"Referred generally requires to in the intended meaning.",
+"Incorporated refers to material included within something else."
+],
+"Related literature = literatura académica relacionada."
+);
+
+mc(
+8,
+"there is little ... that",
+["hesitation","question","reservation","opposition"],
+"B",
+"There is little question that is an established construction meaning that there is very little doubt about something.",
+[
+"Hesitation describes reluctance or uncertainty before taking action.",
+"Question expresses doubt in the fixed construction there is little question that.",
+"Reservation usually refers to a specific concern and often occurs in the plural.",
+"Opposition means resistance or disagreement, not absence of doubt."
+],
+"There is little question that = no cabe prácticamente ninguna duda de que."
+);
+
+/* ======================================================
+   PART 2 — OPEN CLOZE
+   ====================================================== */
+
+const P2_TEXT = [
+
+`About six months ago, I realised I had {{0}} idea what the handwriting of a good friend of mine looked like. We had always communicated by email and text but never by a handwritten letter. And it struck me that we are at a moment {{9}} handwriting seems to be about to vanish from our lives altogether.`,
+
+`{{10}} some point in recent years, it stopped {{11}} a necessary and inevitable intermediary between people – a means by {{12}} individuals communicate with each other, putting a little bit of their personality {{13}} the form of the message as they press the ink-bearing point onto the paper. It has started to become just {{14}} among many options, often considered unattractive and elaborate.`,
+
+`For each of us, the act of putting marks on paper with ink goes back as {{15}} as we can remember. Our handwriting, like ourselves, seems always to have been there. But now, given that most of us communicate via email and text, have we lost {{16}} crucial to the human experience?`
+
+];
+
+openQuestion(
+9,
+"a moment ... handwriting seems",
+["WHEN","WHERE"],
+"When introduces a relative clause referring to a point in time. Where is also admitted by the supplied answer key because moment can be conceptualised figuratively as a situation or stage.",
+"When = cuando; where = en el que, en este contexto figurado."
+);
+
+openQuestion(
+10,
+"... some point in recent years",
+["AT"],
+"At some point is the fixed prepositional expression used to identify an unspecified moment. In some point and on some point do not express this temporal meaning correctly.",
+"At some point = en algún momento."
+);
+
+openQuestion(
+11,
+"it stopped ... a necessary intermediary",
+["BEING"],
+"Stop followed by an -ing form means that an existing activity or state has ceased. Being describes handwriting's former function. Stop to be would express a different structure involving purpose.",
+"Stop being = dejar de ser."
+);
+
+openQuestion(
+12,
+"a means by ... individuals communicate",
+["WHICH"],
+"Which is the relative pronoun required after the preposition by. By which introduces a relative clause referring to the means of communication. That cannot follow a fronted preposition in this construction.",
+"By which = mediante el cual."
+);
+
+openQuestion(
+13,
+"putting a little bit of their personality ... the form",
+["IN","INTO"],
+"Into expresses incorporation or movement into something. In is also accepted here because it describes the presence of an element of personality within the form of the message.",
+"Put personality into a message = plasmar la personalidad en un mensaje."
+);
+
+openQuestion(
+14,
+"just ... among many options",
+["ONE"],
+"One substitutes for a singular countable noun. The expression one among many means one option within a larger set of possibilities.",
+"One among many = una opción entre muchas."
+);
+
+openQuestion(
+15,
+"as ... as we can remember",
+["FAR"],
+"As far as we can remember is a conventional expression referring to the limits of one's memory. The correlative structure as ... as requires far in this context.",
+"As far as we can remember = hasta donde alcanza nuestra memoria."
+);
+
+openQuestion(
+16,
+"have we lost ... crucial",
+["SOMETHING"],
+"Something is an indefinite pronoun referring to an unspecified element. Adjectives follow indefinite pronouns, as in something important, something unusual and something crucial.",
+"Something crucial = algo fundamental."
+);
+
+/* ======================================================
+   PART 3 — WORD FORMATION
+   ====================================================== */
+
+const P3_ROWS = [
+
+{
+    n:0,
+    root:"TRANSFORM",
+    text:`The Ashmolean Museum in Oxford, England – the world's oldest university museum – has recently gone through a major {{0}}.`
+},
+
+{
+    n:17,
+    root:"INNOVATE",
+    text:`The architects wanted to create a new space that would make the museum one of the world's most important and {{17}} cultural showcases.`
+},
+
+{
+    spacer:true
+},
+
+{
+    n:18,
+    root:"STAND",
+    text:`The collections in the museum are absolutely {{18}} and cover the cultures of east and west, charting the aspirations of mankind from the prehistoric era to the present day.`
+},
+
+{
+    n:19,
+    root:"CIVILISE",
+    text:`The approach that was adopted was based on the idea that {{19}} that have shaped our modern societies did not develop in isolation but were part of a complex interrelated world.`
+},
+
+{
+    n:20,
+    root:"SIGNIFY",
+    text:`Every object has a {{20}} story to tell, and these are gradually uncovered through tracing the journey of ideas and influences across time and continents.`
+},
+
+{
+    spacer:true
+},
+
+{
+    n:21,
+    root:"GO",
+    text:`People who knew the old museum say it has {{21}} an amazing makeover.`
+},
+
+{
+    n:22,
+    root:"ABLE",
+    text:`The new layout {{22}} people to appreciate the objects fully;`
+},
+
+{
+    n:23,
+    root:"ACCESS",
+    text:`it is {{23}} to everyone, from school children to academic scholars,`
+},
+
+{
+    n:24,
+    root:"CONGRATULATE",
+    text:`so {{24}} to all those involved in redesigning this wonderful treasure house.`
+}
+
+];
+
+openQuestion(
+17,
+"important and ... cultural showcases",
+["INNOVATIVE"],
+"The adjective innovative is formed from innovate using the adjectival ending -ive. An adjective is needed to modify cultural showcases and coordinate with important. Innovation is a noun, while innovatively is an adverb.",
+"Innovative = innovador.",
+"INNOVATE"
+);
+
+openQuestion(
+18,
+"the collections are absolutely ...",
+["OUTSTANDING"],
+"Outstanding is a lexicalised adjective formed from stand with the prefix out-. It means exceptional or extremely impressive. The intensifier absolutely reinforces this strong evaluative adjective.",
+"Outstanding = sobresaliente, excepcional.",
+"STAND"
+);
+
+openQuestion(
+19,
+"... that have shaped our modern societies",
+["CIVILISATIONS","CIVILIZATIONS"],
+"The plural noun civilisations is required because the relative clause contains the plural verb have. Civilise is a verb and civilisation would be singular. Both British and American spellings are accepted.",
+"Civilisations / civilizations = civilizaciones.",
+"CIVILISE"
+);
+
+openQuestion(
+20,
+"a ... story to tell",
+["SIGNIFICANT"],
+"Significant is the adjective derived from signify. It modifies the noun story. Significance is a noun and significantly is an adverb, so neither fulfils the grammatical role required by the gap.",
+"Significant = significativo, importante.",
+"SIGNIFY"
+);
+
+openQuestion(
+21,
+"it has ... an amazing makeover",
+["UNDERGONE"],
+"Undergo means experience a process or transformation. Its irregular forms are undergo, underwent and undergone. The auxiliary has requires the past participle undergone.",
+"Undergo a makeover = experimentar una transformación.",
+"GO"
+);
+
+openQuestion(
+22,
+"the new layout ... people to appreciate",
+["ENABLES"],
+"Enable is formed by adding en- to able. The singular subject the new layout requires the third-person singular form enables. The complete pattern is enable someone to do something.",
+"Enable someone to do something = permitir que alguien haga algo.",
+"ABLE"
+);
+
+openQuestion(
+23,
+"it is ... to everyone",
+["ACCESSIBLE"],
+"Accessible is formed from access with the suffix -ible. It is a predicative adjective following the linking verb is. The established construction is accessible to someone.",
+"Accessible to everyone = accesible para todos.",
+"ACCESS"
+);
+
+openQuestion(
+24,
+"so ... to all those involved",
+["CONGRATULATIONS"],
+"Congratulations is the conventional plural noun used to express praise for an achievement. Congratulate is a verb, while congratulation in the singular does not form the conventional expression used here.",
+"Congratulations to everyone = felicitaciones a todos.",
+"CONGRATULATE"
+);
+
+/* ======================================================
+   PART 4 — KEY WORD TRANSFORMATIONS
+   Vertical bars separate the scoring components.
+   ====================================================== */
+
+transform(
+25,
+"The other students don’t mind whether you give your presentation on Thursday or Friday.",
+"DIFFERENCE",
+"It",
+"the other students whether you give your presentation on Thursday or Friday.",
+[
+"MAKES|NO DIFFERENCE TO",
+"MAKES|LITTLE DIFFERENCE TO",
+"DOES NOT MAKE|ANY DIFFERENCE TO",
+"DOES NOT MAKE|A DIFFERENCE TO",
+"DOES NOT MAKE|MUCH DIFFERENCE TO",
+"DOESN'T MAKE|ANY DIFFERENCE TO",
+"DOESN'T MAKE|A DIFFERENCE TO",
+"DOESN'T MAKE|MUCH DIFFERENCE TO"
+],
+"Make no difference to someone means the alternatives do not affect that person. The singular subject it requires makes or does not make. The two scoring components are the verb construction and the expression containing difference.",
+"Make no difference to someone = darle igual a alguien."
+);
+
+transform(
+26,
+"‘What are you thinking of doing for the college’s centenary celebration?’ the tutor asked the students.",
+"MIND",
+"The tutor asked the students what",
+"for the college’s centenary celebration.",
+[
+"THEY HAD|IN MIND",
+"THEY HAD GOT|IN MIND"
+],
+"Have something in mind means have a plan or intention. Reported questions require statement word order. The past reporting verb asked motivates the backshift from the original present-time question.",
+"Have something in mind = tener algo pensado o en mente."
+);
+
+transform(
+27,
+"Dr. Ramesh’s colleagues regarded him so highly that they forgave his inability to remember people’s names.",
+"HELD",
+"Dr. Ramesh",
+"by his colleagues that they forgave his inability to remember people’s names.",
+[
+"WAS HELD|IN SUCH REGARD",
+"WAS HELD|IN SUCH HIGH REGARD",
+"WAS HELD|IN SUCH ESTEEM",
+"WAS HELD|IN SUCH HIGH ESTEEM"
+],
+"Be held in high regard or esteem is a passive idiomatic equivalent of being highly respected. The transformation preserves the past tense, the passive voice and the consequence expressed by such ... that.",
+"Be held in high regard = ser muy respetado o estimado."
+);
+
+transform(
+28,
+"As learning new languages had never been a problem for her, Katy didn’t expect to have any difficulties when she went to live abroad.",
+"COME",
+"Learning new languages had",
+"her so Katy didn’t expect to have any difficulties when she went to live abroad.",
+[
+"ALWAYS|COME EASILY TO",
+"ALWAYS|COME NATURALLY TO"
+],
+"Come easily or naturally to someone describes an ability requiring little effort. Following had, come is the correct past participle. Always preserves the meaning of never having experienced a problem.",
+"Come naturally to someone = resultarle natural o fácil a alguien."
+);
+
+transform(
+29,
+"I think we owe this passenger an apology, as she was apparently given incorrect train times by our call centre staff.",
+"MISINFORMED",
+"I think we owe this passenger an apology, as she seems",
+"train times by our call centre staff.",
+[
+"TO HAVE BEEN|MISINFORMED ABOUT",
+"TO HAVE BEEN|MISINFORMED OVER",
+"TO HAVE BEEN|MISINFORMED REGARDING",
+"TO HAVE BEEN|MISINFORMED CONCERNING",
+"TO HAVE BEEN|MISINFORMED ON"
+],
+"Seem followed by a perfect passive infinitive refers to an apparent earlier event. To have been misinformed preserves the anterior time relationship and the passive meaning of receiving incorrect information.",
+"To have been misinformed = haber recibido información incorrecta."
+);
+
+transform(
+30,
+"If her party wins the election, which is unlikely, she’ll become President.",
+"EVENT",
+"In the",
+"the election, she’ll become President.",
+[
+"UNLIKELY EVENT OF|HER PARTY WINNING",
+"UNLIKELY EVENT THAT|HER PARTY WINS",
+"UNLIKELY EVENT|HER PARTY WINS"
+],
+"In the unlikely event of is followed by a noun phrase or an -ing construction. In the unlikely event that introduces a finite clause. The supplied answer key also accepts omission of that.",
+"In the unlikely event of / that = en el improbable caso de que."
+);
+
+/* ======================================================
+   PART 5 — MULTIPLE-CHOICE READING
+   ====================================================== */
+
+const P5_TEXT = [
+
+`Howard became a palaeontologist because of a rise in interest rates when he was six years old. His father, a cautious man with a large mortgage and thoughts focussed merely on how the economic situation would affect him, announced that the projected holiday to Spain was no longer feasible. A chalet was rented on the English coast instead and thus, on a dank August afternoon, Howard picked up a coiled fossil shell, called an ammonite, on the beach.`,
+
+`He knew for a long time that he wanted to become a palaeontologist, and towards the end of his time at university he became clear as to what sort of palaeontologist he wanted to be. He found the focus of his interest reaching further and further back in time. The more spectacular areas were not for him, he realised, turning his back on the Jurassic, on dinosaurs. He was drawn particularly to the beginnings, to that ultimate antiquity where everything is decided, from which, against all odds, we derive. So he studied delicate creatures revealed on the surface of grey rocks.`,
+
+`Work on his doctoral thesis came to an end, and, he knew, possibly a bitter one. Would he get a job? Would he get a job in the sort of institution he sought? He was far from being without self-esteem and knew that his potential was good. But he knew that those who deserve do not always get, and that while the objectives of science may be pure and uncompromising, the process of appointment to an academic position is not. When the Assistant Lectureship at Tavistock College in London came up, he applied at once, though without high hopes.`,
+
+`On the morning of Howard’s interview, the professor who would chair the panel had a row with his wife. As a consequence he left home in a state of irritation and inattention, drove his car violently into a gatepost and ended up in the Casualty Department of the local hospital. The interview took place without him and without the support he had intended to give to a candidate who had been a student of his.`,
+
+`The professor who replaced him on the panel was a hated colleague, whose main concern was to oppose the appointment of his enemy’s protégé; he was able to engineer without much difficulty that Howard got the job. Howard, surprised at the evident favouritism from a man he did not know, was fervently grateful until, months later, a colleague kindly enlightened him as to the correct interpretation of events. Howard was only slightly chagrined. It would have been nice to think that he was the obvious candidate, or that he had captivated those present with his ability and personality. But by then the only thing that really mattered was that he had the job and that he could support himself by doing the sort of work he wanted to do.`,
+
+`He often found himself contrasting the orderly nature of his professional life – where the pursuit of scientific truth was concerned, it was possible to plan a course of action and carry it out – with the anarchy of private concerns. The world teems with people who can determine the quality of your existence, and on occasion some total stranger can reach in and manipulate the entire narrative, as Howard was to find when his briefcase, containing the notes for a lecture he was about to give, was stolen at an Underground station.`,
+
+`Fuming, Howard returned to the college. He made an explanatory phone call and postponed the lecture. He reported the theft to the appropriate authorities and then went for a restorative coffee. He joined a colleague who was entertaining a visiting curator from the Natural History Museum in Nairobi. And thus it was that Howard learnt of the recently acquired collection of fossils, as yet uncatalogued and unidentified, the study of which would provide him with his greatest challenge and ensure his professional future. But for the theft, but for that now benevolent stranger ... Within half an hour he had dismantled and reassembled his plans. He would not go to a conference in Stockholm. He would not spend a fortnight taking students on a field trip to Scotland. He would pull out every stop and somehow scramble together the funds for a visit to the museum in Nairobi.`
+
+];
+
+mc(
+31,
+"What is suggested about Howard’s father in the first paragraph?",
+[
+"He’d foreseen a change in the economic climate.",
+"He acted in character when cancelling the holiday.",
+"He’d never been in favour of holidays abroad.",
+"He tended to make decisions spontaneously."
+],
+"B",
+"The father is characterised as cautious and financially concerned. Cancelling an expensive holiday is consistent with this established personality. The question tests inference rather than direct factual recall.",
+[
+"The rise in interest rates is mentioned, but there is no evidence that he predicted it.",
+"His cautious personality explains his decision to cancel the projected holiday.",
+"The passage does not establish a general dislike of foreign holidays.",
+"The decision follows financial considerations rather than spontaneity."
+],
+"Act in character = actuar de acuerdo con la personalidad habitual.",
+"a cautious man with a large mortgage"
+);
+
+mc(
+32,
+"What area of palaeontology did Howard develop a special interest in at university?",
+[
+"the earliest life forms",
+"the dating of pieces of evidence",
+"the scale of pre-historic creatures",
+"the fragile beauty of many fossils"
+],
+"A",
+"Howard's attention moves towards the origins of life. His rejection of dinosaurs and the more spectacular areas establishes his preference for the earliest life forms.",
+[
+"The beginnings and ultimate antiquity directly identify his preferred field.",
+"Dating evidence is not presented as his particular academic interest.",
+"He turns away from the more spectacular creatures associated with the Jurassic.",
+"Delicate creatures are mentioned, but beauty is not identified as the principal motivation."
+],
+"Ultimate antiquity = la antigüedad más remota.",
+"He was drawn particularly to the beginnings"
+);
+
+mc(
+33,
+"What concerned Howard about the chances of getting a job?",
+[
+"his lack of work experience",
+"his uncertainty of his own worth",
+"that jobs were not always awarded on merit",
+"that jobs in his field were always in short supply"
+],
+"C",
+"Howard recognises that academic appointments can depend on factors other than a candidate's professional abilities.",
+[
+"Lack of experience is not identified as a concern.",
+"He explicitly believes his potential is good.",
+"The statement that deserving candidates do not always get jobs directly supports this option.",
+"The passage does not establish that positions in his field are always scarce."
+],
+"On merit = por méritos propios.",
+"those who deserve do not always get"
+);
+
+mc(
+34,
+"The result of Howard’s job interview depended on",
+[
+"a change of heart by a member of the panel.",
+"the relative strengths of the candidates.",
+"the performance of a favoured candidate.",
+"the conflict between two members of staff."
+],
+"D",
+"The replacement professor supports Howard because he wishes to prevent his enemy's former student from being appointed. Personal rivalry is the decisive factor.",
+[
+"No panel member is described as changing their mind about a candidate.",
+"The outcome is attributed to rivalry rather than comparative professional merit.",
+"The favoured candidate loses intended support; their performance is not discussed.",
+"The conflict between the two professors determines Howard's appointment."
+],
+"Protégé = discípulo o persona favorecida.",
+"whose main concern was to oppose the appointment of his enemy’s protégé"
+);
+
+mc(
+35,
+"How did Howard feel when he learnt the truth about his appointment?",
+[
+"pleased he would be so well paid",
+"unconcerned about why he got the job",
+"dismayed at not being the best candidate",
+"gratified to think he’d made a good impression"
+],
+"B",
+"Howard experiences slight disappointment, but obtaining the work he wants matters much more than the circumstances of his appointment.",
+[
+"The passage does not suggest that his salary was particularly high.",
+"His practical satisfaction outweighs his mild disappointment about the selection process.",
+"Only slightly chagrined contradicts the much stronger reaction dismayed.",
+"He discovers that the impression he made was not the decisive reason for his appointment."
+],
+"Chagrined = contrariado o decepcionado.",
+"the only thing that really mattered was that he had the job"
+);
+
+mc(
+36,
+"Over the text as a whole, the writer suggests that the course of Howard’s career was determined to a large extent by",
+[
+"a series of random coincidences.",
+"an interest developed in childhood.",
+"a belief in scientific certainties.",
+"a mix of hard work and academic success."
+],
+"A",
+"The cancelled holiday, the professor's accident and the stolen briefcase repeatedly demonstrate the importance of unexpected events in Howard's professional development.",
+[
+"Random coincidences provide the unifying theme of the whole narrative.",
+"His childhood interest explains the initial career choice but not subsequent developments.",
+"The narrative contrasts scientific order with unpredictable personal circumstances.",
+"Hard work may be relevant, but the writer repeatedly emphasises unforeseen events."
+],
+"Random coincidences = coincidencias fortuitas.",
+"some total stranger can reach in and manipulate the entire narrative"
+);
+
+/* ======================================================
+   PART 6 — CROSS-TEXT MULTIPLE MATCHING
+   ====================================================== */
+
+const P6_EXTRACTS = [
+
+{
+letter:"A",
+name:"Dorothy Common",
+text:`Is the ever growing discipline of sports psychology contributing effectively to sporting performance or is it, as many people think, simply the art of ‘stating the blindingly obvious’? I have certainly seen evidence that those in journalistic circles are yet to be fully convinced. And it is certainly true that sport psychologists should strive to increase the sophistication of their approaches to research, making use of more reliable scientific methods. Yet it’s a shame that people should be so sceptical. Essentially, sports psychology asks this simple question: considering the undeniable role mental life plays in deciding the outcomes of our sporting efforts, why is mental training not incorporated to the equivalent degree into the athlete’s typical training? If, say, a track sprinter is susceptible to letting their head get the better of them (temper issues, nerves, anxiety), then why should they spend their training just working on their strengths (the physical side)?`
+},
+
+{
+letter:"B",
+name:"Jahangir Khan",
+text:`There is a popular view, largely based on a well-known case with a prominent runner, that sports psychology is something for treating athletes with mental disorders. This has no basis in fact and stems from making assumptions based on a limited understanding of psychology and how it is used in applied settings. In my area of particular expertise, football, rugby and hockey, there exists a culture of what one psychologist calls ‘folk psychology’. That is, there are usually individuals (typically an older dominant coach) who communicate non-scientific words of wisdom which, consciously or unconsciously, affect everyone, usually to detrimental effect in the long run. Think of a young player who is told to ‘dig deep’ and give it ‘110%’ consistently. This gives a mental aspect to training that is non-scientific and misguided. But this is in stark contrast to the reality of modern day psychology research, which is based upon rigorous scientific methodologies.`
+},
+
+{
+letter:"C",
+name:"Brian D. Rossweller",
+text:`Research into sports psychology is increasingly evidence-based, using the gold standard methodology of ‘randomized control group designs’. Nevertheless, using the term ‘psychology’ in relation to psychological efforts with athletes, especially those involved in team sports, can be both an asset and a hindrance to understanding the field. Psychology as a field has become much more acceptable in social life. It seems that every time a person flicks through the television channels they are likely to see a psychologist talking about something or other. Thus people tend to view psychologists, including those seen on sports programmes, as knowledgeable and as providing information useful to everyday life. However, the flip side is that most people know someone who sees a clinical psychologist or therapist for a mind-related problem. In our society there has been a stigma attached to such problems and so many people have attached negative connotations to seeing a psychologist and may misunderstand the nature of seeing a sports psychologist.`
+},
+
+{
+letter:"D",
+name:"Xiu Li",
+text:`There is still some distance between research and coaching practice. Sports psychology has been able to develop a relatively significant research base in the last fifteen years; aided by general experimental researchers often using athletes as an easily identifiable and obtainable population. Yet, as a practising sports psychologist I recently observed an athletics coach, whose reaction to a promising middle-distance runner losing a winning position on the last lap was to prioritise developing a sprint finish. What he didn’t address was the fact that the runner failed to focus whenever he got overtaken. Then again, I also witnessed some baseball coaches doing some work - which I would have been proud of in my professional capacity - on assessing and profiling strengths and weaknesses, and also on performance anxiety. So things vary, and some trainers are clearly more knowledgeable than others. But it is not surprising that, as a result, public conceptions are confused on the issue.`
+}
+
+];
+
+const EXPERTS = P6_EXTRACTS.map(x=>x.name);
+
+mc(
+37,
+"shares Khan’s opinion on why public misconceptions about sports psychology have occurred?",
+EXPERTS,
+"C",
+"Khan and Rossweller both associate misconceptions with confusion between applied sports psychology and treatment for mental health problems.",
+[
+"Common discusses media scepticism and research quality rather than this specific confusion.",
+"Khan is the reference expert whose opinion must be matched with another writer.",
+"Rossweller explicitly connects misconceptions to clinical psychology and associated stigma.",
+"Li links public confusion partly to inconsistent coaching practices."
+],
+"Misconceptions = ideas equivocadas; stigma = estigma.",
+"may misunderstand the nature of seeing a sports psychologist"
+);
+
+mc(
+38,
+"has a different view from Khan on whether some psychological training used in team sports is helpful to the players?",
+EXPERTS,
+"D",
+"Khan criticises unscientific folk psychology in team sports, whereas Li has witnessed baseball coaches applying valuable psychological techniques.",
+[
+"Common discusses mental training through the example of an individual sprinter.",
+"Khan is the reference expert whose opinion is being contrasted.",
+"Rossweller concentrates on public perceptions and research rather than successful coaching practices.",
+"Li explicitly approves of psychological work carried out by some baseball coaches."
+],
+"Detrimental = perjudicial; profiling strengths and weaknesses = identificar fortalezas y debilidades.",
+"which I would have been proud of in my professional capacity"
+);
+
+mc(
+39,
+"has a different view from Rossweller on how the media regard sports psychologists?",
+EXPERTS,
+"A",
+"Rossweller portrays psychologists appearing on television as knowledgeable and useful. Common observes that journalistic circles remain unconvinced.",
+[
+"Common explicitly identifies scepticism among journalists.",
+"Khan concentrates on misconceptions and unscientific coaching.",
+"Rossweller is the reference expert.",
+"Li focuses on research and its application to coaching."
+],
+"Yet to be fully convinced = todavía no estar completamente convencido.",
+"those in journalistic circles are yet to be fully convinced"
+);
+
+mc(
+40,
+"has a different opinion from the other three experts on the current state of research in sports psychology?",
+EXPERTS,
+"A",
+"Common calls for more reliable and sophisticated research methods. The other three experts recognise a significant or increasingly rigorous research base.",
+[
+"Common explicitly argues that current research methodology needs improvement.",
+"Khan refers to rigorous scientific methodologies.",
+"Rossweller highlights increasingly evidence-based research.",
+"Li acknowledges a significant research base while questioning its practical implementation."
+],
+"Research base = base de investigación.",
+"making use of more reliable scientific methods"
+);
+
+/* ======================================================
+   PART 7 — GAPPED TEXT
+   ====================================================== */
+
+const P7_SEGMENTS = [
+
+`We are gathered about a campfire on the dusty edge of the Serengeti National Park. After a long day scanning the savannah for creatures with jaws, claws, tusks, the flames are comforting. Normally on one of these trips, this is the moment at which the day starts to wind down; when tourists compare the animals they’ve had the chance of seeing and capturing on film.`,
+
+`Amateur astronomy is enjoying a surge of popularity and remote hotels around the world are installing telescopes and hiring expert star guides. Nevertheless, when I first heard about the idea of an ‘astro-safari’, I was sceptical. Wasn’t the whole point of going to Africa to look around at hyenas and gazelles, say, rather than up at constellations that have scarcely changed since our ancestors first struggled to stand upright?`,
+
+`So it was with certain qualms that I found myself in Tanzania, on one of the first such safaris in Africa. The plan was simple. We would spend four days travelling through the spectacular Ngorongoro crater and the highlands, before dropping down on to the plain, animal watching by day and stargazing by night. We would hit the Serengeti plains just as 1.5 million wildebeest were making their way across, accompanied by zebras and gazelles, one of east Africa’s most thrilling sights.`,
+
+`We were in luck: Nick Howes, a science writer for the European Space Agency learnt to love astronomy at an early age. A natural communicator, Howes promptly reassured us that degrees in astrophysics are all very well, but cutting-edge astronomy relies on the work of thousands of amateurs. They are just like us, but with better lenses and more patience.`,
+
+`The vocabulary, however, was alluringly alien: not just nebulae and supernovae, but globular clusters and Magellanic Clouds. Howes continued the astral tour even in daylight hours. To do so, he had brought with him a solar scope that you screw into a telescope. This allows you to look directly into the sun, and, if you are lucky, see the huge ‘coronal mass injections’ that spurt from the surface of our very own star.`,
+
+`In fact, ‘seeing’ here in the Serengeti – astronomer-speak for clarity – is among the best in the world. But it was the unexpected spectacles that caused the greatest delight: one evening, a great fireball streaked across the sky, seeming to plunge to earth some way to the south.`,
+
+`Appropriate perhaps, considering that this is the part of the world where mankind first lived and looked at the night sky. Within 24 hours of arriving, the raw tourist finds himself asking all the big questions – the origins of the universe, why life started here of all places ... and the relative scariness of hyenas and asteroids. It was completely different to sitting in front of a TV screen where everything seemed more certain.`
+
+];
+
+const P7_OPTIONS = [
+
+`Stars, unlike elephants and giraffes, can surely be seen any winter evening from anyone’s back garden. And it was doubtful that anything could be learnt from peering through a telescope that some professor couldn’t get across on a TV programme.`,
+
+`We mobbed our guide with fretful questions. He shrugged and laughed. It could be a meteor. ‘You have to get used to not knowing. That’s the hardest part of the job,’ he said. It was then I became aware of the point of being here.`,
+
+`What was less clear was how our night-time viewing would go. Our group featured no one who could confidently say what they were looking at in the sky, so much depended on the astronomer accompanying us.`,
+
+`Indeed, we learnt that Nik Szymanek, one of the world’s finest astro-photographers, is a London Tube driver by day. Tom Boles, who has discovered more supernovas than anyone living, turns out to be a retired telecoms engineer.`,
+
+`But here the banter is not of giraffe and rhino but of astronomical terms like quarks and parsecs. A particular constellation of stars known as Leo will be turning up, cloud permitting, later that night. Who will be awake? ‘We won’t be able to see it till about 3.30 in the morning,’ says our guide, cheerily unfazed by the idea of staying up till dawn.`,
+
+`My nonchalance didn’t stand a chance against this passion and knowledge. I soon realised that the sky over my London home is a moth-eaten faded curtain compared with the lavishly studded dome that dominates the wilds of Africa. This is due, of course, to the total absence of light pollution.`,
+
+`I wasn’t sure whether it had been the right decision, even though seeing the animals at close range was thrilling. But then I saw the Carina Nebula, nothing but the faintest of glows to the naked eye but a furnace of throbbing scientific possibility when seen through the telescope.`
+
+];
+
+mc(
+41,
+"Gap 41",
+P7_OPTIONS,
+"E",
+"Paragraph E contrasts ordinary safari conversations with the astronomical discussion occurring around this particular campfire. The discourse marker But here refers directly to the situation established in the preceding paragraph.",
+[
+"A develops the writer's initial scepticism, which is introduced subsequently.",
+"B responds to the mysterious fireball occurring near the end.",
+"C concerns uncertainty about the future night-time viewing.",
+"D provides examples of accomplished amateur astronomers.",
+"E establishes the required contrast between ordinary and astronomical safari conversations.",
+"F describes the superiority of the African night sky after the guide has been introduced.",
+"G describes a specific observation rather than the opening campfire contrast."
+],
+"But here = pero aquí; establece contraste y cohesión textual.",
+"Normally on one of these trips ... / But here the banter ..."
+);
+
+mc(
+42,
+"Gap 42",
+P7_OPTIONS,
+"A",
+"Paragraph A develops the writer's initial objections. Stars can apparently be observed at home, and astronomy can be explained on television. The following reference to qualms therefore has a clear antecedent.",
+[
+"A extends the writer's sceptical argument about travelling abroad to observe stars.",
+"B depends on the fireball incident, which has not yet occurred.",
+"C concerns the group's later uncertainty about astronomical expertise.",
+"D illustrates the accomplishments of amateur astronomers.",
+"E belongs to the opening campfire contrast.",
+"F describes the writer's later change of attitude.",
+"G moves prematurely from initial doubts to a successful telescopic observation."
+],
+"Qualms = reparos, reservas o dudas.",
+"I was sceptical / So it was with certain qualms ..."
+);
+
+mc(
+43,
+"Gap 43",
+P7_OPTIONS,
+"C",
+"The preceding paragraph establishes a clear wildlife itinerary. C introduces uncertainty about the astronomical component and explains why the group's experience depends on their guide.",
+[
+"A returns to an earlier objection to travelling abroad for astronomy.",
+"B requires the later fireball incident.",
+"C establishes the contrast between a planned wildlife itinerary and uncertain night-time viewing.",
+"D needs the preceding explanation about amateur astronomers.",
+"E describes the campfire conversation.",
+"F refers to passion and knowledge not yet established at this stage.",
+"G introduces a successful observation before the guide has been introduced."
+],
+"What was less clear = lo que estaba menos claro.",
+"so much depended on the astronomer accompanying us / We were in luck"
+);
+
+mc(
+44,
+"Gap 44",
+P7_OPTIONS,
+"D",
+"The discourse marker Indeed introduces supporting examples. The occupations of two successful amateur astronomers substantiate the guide's claim that important astronomical work is carried out by amateurs.",
+[
+"A presents scepticism rather than supporting evidence.",
+"B discusses uncertainty after an unexpected celestial event.",
+"C prepares the earlier introduction of the guide.",
+"D supplies examples of accomplished amateurs whose ordinary professions support the previous claim.",
+"E discusses an early campfire conversation.",
+"F describes the clarity of the African night sky.",
+"G describes a particular nebula observation."
+],
+"Indeed = en efecto; introduce evidencia que respalda una afirmación.",
+"astronomy relies on the work of thousands of amateurs / Indeed, we learnt ..."
+);
+
+mc(
+45,
+"Gap 45",
+P7_OPTIONS,
+"F",
+"Paragraph F describes the writer's growing enthusiasm and introduces the absence of light pollution. The next paragraph develops this precise topic by explaining the exceptional clarity of the Serengeti sky.",
+[
+"A expresses the writer's earlier doubts.",
+"B responds to the fireball that is introduced later.",
+"C concerns uncertainty before the guide is introduced.",
+"D illustrates the achievements of amateur astronomers.",
+"E belongs to the opening campfire contrast.",
+"F creates a direct connection between lack of light pollution and exceptional astronomical visibility.",
+"G describes an impressive observation but lacks the direct explanation of sky clarity."
+],
+"Light pollution = contaminación lumínica.",
+"the total absence of light pollution / ‘seeing’ ... is among the best in the world"
+);
+
+mc(
+46,
+"Gap 46",
+P7_OPTIONS,
+"B",
+"Paragraph B responds directly to the unidentified fireball. The guide's uncertainty helps the writer appreciate first-hand scientific discovery and unanswered questions, preparing the conclusion.",
+[
+"A returns to the initial doubts about the safari.",
+"B establishes the immediate narrative connection with the fireball and introduces uncertainty.",
+"C concerns the group's initial lack of expertise.",
+"D discusses the achievements of amateur researchers.",
+"E discusses the campfire and the constellation Leo.",
+"F explains the clarity of the African night sky.",
+"G introduces the Carina Nebula without addressing the fireball."
+],
+"Get used to not knowing = acostumbrarse a no saber.",
+"a great fireball streaked across the sky / It could be a meteor"
+);
+
+/* ======================================================
+   PART 8 — MULTIPLE MATCHING
+   ====================================================== */
+
+const P8_EXTRACTS = [
+
+{
+letter:"A",
+name:"Section A",
+text:`Standing in front of Jackson Pollock's Summertime: Number 9A one day I was struck by a strange feeling. What I once considered an ugly collection of random paint splatters now spoke to me as a joyous celebration of movement and energy. It was the first time a piece of abstract art had stirred my emotions. Like many, I used to dismiss these works as a waste of time and energy. How could anyone find meaning in what looked like a collection of colourful splodges thrown haphazardly at a canvas? Yet here I was, in London's Tate Modern gallery, moved by Pollock's work. So, why are we attracted to paintings and sculptures that seem to bear no relation to the physical world? Little did I know that researchers have already started to investigate this question. By studying the brain's responses to different paintings, they have been examining the way the mind perceives art, and how masterpieces hijack the brain's visual system.`
+},
+
+{
+letter:"B",
+name:"Section B",
+text:`Studies in the emerging field of neuroaesthetics have already offered insights into many masterpieces. The blurred imagery of paintings of the Impressionist era towards the end of the 19th century seems to stimulate a part of the brain which is geared towards detecting threats in our rather blurry peripheral vision. The same part of the brain also plays a crucial role in our feelings and emotions, which might explain why many people find these pieces so moving. Could the same approach tell us anything about modern art, the defining characteristic of which has been to remove almost everything that could be literally interpreted? Although such works often sell for vast sums of money, they have attracted many sceptics, who claim that modern artists lack the skills or competence of the masters before them. Instead they believe that many people claim to like these works simply because they are in fashion.`
+},
+
+{
+letter:"C",
+name:"Section C",
+text:`In an attempt to make sense of how we perceive art, scientists have designed experiments that play with volunteers' expectations of the pieces they are viewing. The volunteers viewed pairs of paintings – either creations by famous abstract artists or the doodles of infants, chimps and elephants. Then they had to judge which they liked best. A third of the paintings were given no captions, while the rest were labelled. The twist was that sometimes the labels were mixed up so that the volunteers might think they were viewing a chimp's messy brushstrokes, while they were actually seeing an abstract piece by a famous artist. Some sceptics might argue that it is impossible to tell the difference, but in each set of trials, the volunteers generally went for the work of the well-accepted human artists. Somehow it seems that the viewer can sense the artist's vision in these paintings, even if they can't explain why. Yet, the experiment did not explain how we detect the hand of the human artist, nor the reason why the paintings appeal to us. But how does the artist hold our attention with an image that bears no likeness to anything in the real world? Of course, each artist's unique style will speak to us in a different way, so there can be no single answer.`
+},
+
+{
+letter:"D",
+name:"Section D",
+text:`A few studies have tackled the issue of how people process images, a case in point being Robert Pepperell's attempt to understand the way we deal with works which do not offer even the merest glimpse of a recognisable object for the brain to latch on to. But they may instead catch our attention through particularly well-proportioned compositions that appeal to the brain's visual system. We may also be drawn in by pieces that hit a specific point in the brain's ability to process complex scenes, which, in turn, may be why certain artists use a particular level of detail to please the brain. According to one psychologist, if there is too little detail we find the work boring, but too much complexity results in a kind of perceptual overload.`
+}
+
+];
+
+const SECTIONS = ["Section A","Section B","Section C","Section D"];
+
+mc(
+47,
+"mention certain viewers being able to relate to what artists had in mind?",
+SECTIONS,
+"C",
+"The experimental participants generally preferred established artists' works, suggesting that they could intuit the artist's creative intention even without being able to explain it.",
+[
+"A describes the writer's personal emotional reaction.",
+"B concerns neurological responses and social fashion.",
+"C explicitly refers to viewers sensing the artist's vision.",
+"D examines composition and visual complexity."
+],
+"Artist's vision = visión o intención artística.",
+"the viewer can sense the artist's vision"
+);
+
+mc(
+48,
+"refer to a doubt about the merit of a piece of artwork?",
+SECTIONS,
+"A",
+"The writer recalls regarding a specific painting by Pollock as an unattractive collection of paint splatters, questioning its artistic value.",
+[
+"A identifies a particular work whose merit the writer initially doubted.",
+"B expresses broader scepticism about modern artists rather than this personal judgement of a particular painting.",
+"C considers whether artistic creations can be distinguished from other images.",
+"D examines the visual qualities that attract attention."
+],
+"Merit = mérito o valor artístico.",
+"What I once considered an ugly collection of random paint splatters"
+);
+
+mc(
+49,
+"highlight a need for artists to strike the right balance?",
+SECTIONS,
+"D",
+"The passage explains that too little detail produces boredom, while excessive detail causes perceptual overload. The optimal degree of visual complexity lies between the extremes.",
+[
+"A describes a personal change in perception.",
+"B discusses possible applications of neurological research.",
+"C presents an experiment concerning artistic preferences.",
+"D explicitly contrasts insufficient detail with excessive complexity."
+],
+"Strike the right balance = encontrar el equilibrio adecuado.",
+"if there is too little detail ... but too much complexity ..."
+);
+
+mc(
+50,
+"indicate a possible reason for difficulty in reaching a consensus?",
+SECTIONS,
+"C",
+"Different artists' styles appeal to viewers in different ways. The diversity of artistic approaches makes a single universal explanation difficult.",
+[
+"A concentrates on the writer's personal experience.",
+"B describes scepticism but does not present the specific explanation for the absence of a universal answer.",
+"C explicitly states that each artistic style produces a different response.",
+"D proposes a mechanism concerning visual complexity."
+],
+"Reach a consensus = llegar a un consenso.",
+"each artist's unique style will speak to us in a different way, so there can be no single answer"
+);
+
+mc(
+51,
+"state that people may have a shallow reason for liking a piece of art?",
+SECTIONS,
+"B",
+"The writer reports the sceptics' view that some people profess admiration for modern art merely because it is fashionable, rather than because of its artistic qualities.",
+[
+"A describes genuine emotional appreciation.",
+"B explicitly identifies fashion as a potentially superficial motive.",
+"C investigates preferences under experimental conditions.",
+"D focuses on visual and perceptual mechanisms."
+],
+"Shallow reason = motivo superficial.",
+"simply because they are in fashion"
+);
+
+mc(
+52,
+"suggest that some artists are aware of how they can satisfy the brain?",
+SECTIONS,
+"D",
+"Certain artists may deliberately choose a level of visual detail that appeals to the brain's ability to process complex scenes.",
+[
+"A describes an individual's experience of art.",
+"B considers neurological and emotional responses.",
+"C refers to viewers sensing artistic intentions.",
+"D connects artists' choices concerning detail with the brain's perceptual preferences."
+],
+"Please the brain = satisfacer o estimular agradablemente al cerebro.",
+"certain artists use a particular level of detail to please the brain"
+);
+
+mc(
+53,
+"refer to a shift in her own perception?",
+SECTIONS,
+"A",
+"The contrast between once considered and now spoke to me identifies a change in the writer's personal interpretation of Pollock's painting.",
+[
+"A explicitly describes the writer's changed perception.",
+"B discusses scientific findings.",
+"C describes an experiment and its limitations.",
+"D presents theories concerning image processing."
+],
+"A shift in perception = un cambio de percepción.",
+"What I once considered ... now spoke to me ..."
+);
+
+mc(
+54,
+"point out shortcomings in a specific piece of research?",
+SECTIONS,
+"C",
+"The experiment demonstrated a preference but failed to explain how participants detected the artist's contribution or why the artworks appealed to them.",
+[
+"A introduces research without evaluating a specific experiment.",
+"B proposes extending an existing scientific approach.",
+"C explicitly identifies two questions that the experiment failed to answer.",
+"D describes possible explanatory mechanisms rather than criticising the same experiment."
+],
+"Shortcomings = deficiencias o limitaciones.",
+"the experiment did not explain how ... nor the reason why ..."
+);
+
+mc(
+55,
+"mention the possibility of extending the scope of an existing research area?",
+SECTIONS,
+"B",
+"After discussing research concerning Impressionist paintings, the writer asks whether the same approach could be applied to modern art.",
+[
+"A introduces the research field in general terms.",
+"B explicitly proposes extending an existing approach to another artistic category.",
+"C reports a particular experiment and its limitations.",
+"D discusses research already investigating abstract images."
+],
+"Extend the scope = ampliar el alcance.",
+"Could the same approach tell us anything about modern art"
+);
+
+mc(
+56,
+"describe a procedure employed in the gathering of some scientific data?",
+SECTIONS,
+"C",
+"The text describes the experimental procedure: volunteers examined pairs of paintings, selected preferences and encountered labels that were sometimes deliberately incorrect.",
+[
+"A refers generally to research into the perception of art.",
+"B discusses research findings rather than the data-gathering procedure.",
+"C describes the sequence of tasks and manipulation of experimental labels.",
+"D presents theoretical explanations concerning aesthetic responses."
+],
+"Gather scientific data = recopilar datos científicos.",
+"The volunteers viewed pairs of paintings ... sometimes the labels were mixed up"
+);
+
+/* ======================================================
+   APPLICATION STATE
+   ====================================================== */
+
+let database;
+let profileId;
+let profile;
+let record;
+let draft;
+
+let currentPart=1;
+let currentQuestion=1;
+
+let latestResult=null;
+let feedbackFilter="all";
+
+let timerBase=0;
+let activeSince=null;
+let timerInterval=null;
+let saveTimeout=null;
+
+let finished=false;
+
+const $ = id => document.getElementById(id);
+
+function esc(value) {
+
+    return String(value??"").replace(/[&<>"']/g,c=>({
+
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+
+    }[c]));
+
+}
+
+function icon(name) {
+
+    return `<svg class="icon" aria-hidden="true">
+        <use href="#i-${name}"></use>
+    </svg>`;
+
+}
+
+function numbers(from,to) {
+
+    return Array.from(
+        {length:to-from+1},
+        (_,i)=>from+i
+    );
+
+}
+
+function getPart(n) {
+
+    return PARTS.find(p=>n>=p.from&&n<=p.to);
+
+}
+
+function normalize(value) {
+
+    return String(value??"")
+        .normalize("NFKC")
+        .replace(/[‘’]/g,"'")
+        .trim()
+        .replace(/\s+/g," ")
+        .toUpperCase();
+
+}
+
+function countWords(value) {
+
+    const expanded=normalize(value)
+        .replace(/\bDOESN'T\b/g,"DOES NOT")
+        .replace(/\bDON'T\b/g,"DO NOT")
+        .replace(/\bDIDN'T\b/g,"DID NOT")
+        .replace(/\bCAN'T\b/g,"CAN NOT")
+        .replace(/\bWON'T\b/g,"WILL NOT")
+        .replace(/N'T\b/g," NOT")
+        .replace(/'(VE|RE|LL|D|M|S)\b/g," $1");
+
+    return expanded?expanded.split(/\s+/).length:0;
+
+}
+
+function newDraft() {
+
+    return {
+
+        answers:{},
+
+        flagged:[],
+
+        visitedParts:[1],
+
+        answeredCount:0,
+
+        elapsedSeconds:0,
+
+        currentPart:1,
+
+        completed:false
+
+    };
+
+}
+
+/* ======================================================
+   STORAGE — INDEX COMPATIBILITY
+   ====================================================== */
+
+function loadStorage() {
+
+    try {
+
+        database=JSON.parse(
+            localStorage.getItem(STORAGE_KEY)||"null"
+        );
+
+        if(!database||!database.activeProfile||!database.profiles) {
+
+            throw new Error("NO_PROFILE");
+
+        }
+
+        profileId=database.activeProfile;
+
+        profile=database.profiles[profileId];
+
+        if(!profile||!profile.firstName||!profile.lastName) {
+
+            throw new Error("NO_PROFILE");
+
+        }
+
+        if(!profile.mocks||typeof profile.mocks!=="object") {
+
+            profile.mocks={};
+
+        }
+
+        record=profile.mocks[MOCK_ID]||{
+
+            draft:null,
+
+            attempts:[]
+
+        };
+
+        if(!Array.isArray(record.attempts)) {
+
+            record.attempts=[];
+
+        }
+
+        profile.mocks[MOCK_ID]=record;
+
+        return true;
+
+    } catch(error) {
+
+        $("accessError").hidden=false;
+
+        $("accessError").innerHTML=`
+
+            Please register through the Practice Hub before starting.
+
+            <br><br>
+
+            <a class="btn btn-primary" href="./index.html">
+
+                Return to registration ${icon("arrow")}
+
+            </a>
+
+        `;
+
+        return false;
+
+    }
+
+}
+
+function saveStorage() {
+
+    try {
+
+        const fresh=JSON.parse(
+            localStorage.getItem(STORAGE_KEY)||"null"
+        );
+
+        if(!fresh||!fresh.profiles||!fresh.profiles[profileId]) {
+
+            throw new Error("Profile unavailable");
+
+        }
+
+        const target=fresh.profiles[profileId];
+
+        target.mocks=target.mocks||{};
+
+        target.mocks[MOCK_ID]=record;
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(fresh)
+        );
+
+        $("storageNotice").hidden=true;
+
+        $("saveStatus").textContent="Progress saved locally";
+
+        return true;
+
+    } catch(error) {
+
+        console.error(error);
+
+        $("storageNotice").hidden=false;
+
+        $("saveStatus").textContent="Progress not saved";
+
+        return false;
+
+    }
+
+}
+
+function answered(n) {
+
+    return normalize(draft.answers[n])!=="";
+
+}
+
+function answeredCount() {
+
+    return numbers(1,56).filter(answered).length;
+
+}
+
+function saveDraft() {
+
+    if(finished||!draft) return true;
+
+    draft.answeredCount=answeredCount();
+
+    draft.currentPart=currentPart;
+
+    draft.elapsedSeconds=elapsedSeconds();
+
+    record.draft=draft;
+
+    return saveStorage();
+
+}
+
+function queueSave() {
+
+    clearTimeout(saveTimeout);
+
+    $("saveStatus").textContent="Saving...";
+
+    saveTimeout=setTimeout(saveDraft,250);
+
+}
+
+/* ======================================================
+   ASCENDING CHRONOMETER
+   ====================================================== */
+
+function elapsedSeconds() {
+
+    return Math.floor(
+
+        timerBase+
+
+        (activeSince===null
+
+            ?0
+
+            :(performance.now()-activeSince)/1000
+
+        )
+
+    );
+
+}
+
+function formatTime(seconds) {
+
+    const s=Math.max(0,Math.floor(Number(seconds)||0));
+
+    return [
+
+        Math.floor(s/3600),
+
+        Math.floor(s%3600/60),
+
+        s%60
+
+    ].map(x=>String(x).padStart(2,"0")).join(":");
+
+}
+
+function updateClock() {
+
+    $("timer").textContent=formatTime(elapsedSeconds());
+
+}
+
+function startClock() {
+
+    if(activeSince!==null||finished) return;
+
+    clearInterval(timerInterval);
+
+    activeSince=performance.now();
+
+    updateClock();
+
+    timerInterval=setInterval(updateClock,250);
+
+}
+
+function pauseClock() {
+
+    if(activeSince!==null) {
+
+        timerBase+=(performance.now()-activeSince)/1000;
+
+    }
+
+    activeSince=null;
+
+    clearInterval(timerInterval);
+
+    updateClock();
+
+}
+
+/* ======================================================
+   ANSWER MANAGEMENT
+   ====================================================== */
+
+function setAnswer(n,value) {
+
+    if(finished||!Q[n]) return;
+
+    if(Q[n].type!=="choice") {
+
+        value=String(value).toUpperCase();
+
+    }
+
+    if(n>=41&&n<=46&&value) {
+
+        const duplicate=numbers(41,46).find(
+            i=>i!==n&&draft.answers[i]===value
+        );
+
+        if(duplicate) {
+
+            alert(
+                `Paragraph ${value} is already assigned to Gap ${duplicate}. Clear that gap before using this paragraph again.`
+            );
+
+            const field=$("q"+n);
+
+            if(field) field.value=draft.answers[n]||"";
+
+            return;
+
+        }
+
+    }
+
+    draft.answers[n]=value;
+
+    currentQuestion=n;
+
+    updateProgress();
+
+    queueSave();
+
+    if(Q[n].type==="transform") updateWordCount(n);
+
+    if(n>=41&&n<=46) updateInsertedParagraphs();
+
+}
+
+function toggleFlag(n) {
+
+    if(finished) return;
+
+    if(draft.flagged.includes(n)) {
+
+        draft.flagged=draft.flagged.filter(x=>x!==n);
+
+    } else {
+
+        draft.flagged.push(n);
+
+    }
+
+    document.querySelectorAll(`[data-flag="${n}"]`)
+        .forEach(button=>{
+
+            const active=draft.flagged.includes(n);
+
+            button.classList.toggle("active",active);
+
+            button.setAttribute("aria-pressed",String(active));
+
+        });
+
+    updateProgress();
+
+    queueSave();
+
+}
+
+function flag(n) {
+
+    const active=draft.flagged.includes(n);
+
+    return `<button type="button"
+        class="flag-button ${active?"active":""}"
+        data-flag="${n}"
+        title="Mark this question to review later"
+        aria-label="Mark question ${n} to review later"
+        aria-pressed="${active}">
+        ${icon("flag")}
+    </button>`;
+
+}
+
+/* ======================================================
+   ORIGINAL WORKED EXAMPLES
+   ====================================================== */
+
+function exampleFrame(content) {
+
+    return `<section class="example">
+
+        <div class="example-heading">
+
+            <div class="example-icon">${icon("example")}</div>
+
+            <div>
+
+                <div class="eyebrow">Worked example</div>
+
+                <h3>Example (0)</h3>
+
+            </div>
+
+        </div>
+
+        ${content}
+
+    </section>`;
+
+}
+
+function answerLetters(value) {
+
+    return `<div class="answer-sheet">
+
+        <strong>0</strong>
+
+        ${Array.from(value).map(letter=>`
+
+            <span class="sheet-letter">${esc(letter)}</span>
+
+        `).join("")}
+
+    </div>`;
+
+}
+
+function renderExample(part) {
+
+    if(part===1) {
+
+        const options=["balance","record","income","profit"];
+
+        return exampleFrame(`
+
+            <div class="example-options">
+
+                ${options.map((option,i)=>`
+
+                    <div class="example-option ${i===0?"correct":""}">
+
+                        <strong>${LETTERS[i]}</strong>
+
+                        <span>${option}</span>
+
+                        ${i===0?icon("check-circle"):""}
+
+                    </div>
+
+                `).join("")}
+
+            </div>
+
+            <div class="answer-sheet">
+
+                <strong>0</strong>
+
+                ${LETTERS.slice(0,4).map((letter,i)=>`
+
+                    <span class="sheet-bubble ${i===0?"selected":""}">
+                        ${letter}
+                    </span>
+
+                `).join("")}
+
+            </div>
+
+        `);
+
+    }
+
+    if(part===2) {
+
+        return exampleFrame(answerLetters("NO"));
+
+    }
+
+    if(part===3) {
+
+        return exampleFrame(answerLetters("TRANSFORMATION"));
+
+    }
+
+    if(part===4) {
+
+        return exampleFrame(`
+
+            <p class="example-text">
+
+                <strong>0</strong>
+
+                James would only speak to the head of department alone.
+
+            </p>
+
+            <div class="keyword">
+
+                ${icon("key")} ON
+
+            </div>
+
+            <p class="example-text">
+
+                James ....................................................
+                to the head of department alone.
+
+            </p>
+
+            <p>
+
+                The gap can be filled with the words
+                ‘insisted on speaking’, so you write:
+
+            </p>
+
+            <div class="answer-sheet">
+
+                <strong>0</strong>
+
+                <span class="solved-gap">
+
+                    INSISTED ON SPEAKING
+
+                </span>
+
+            </div>
+
+        `);
+
+    }
+
+    return "";
+
+}
+
+/* ======================================================
+   PASSAGE AND QUESTION RENDERING
+   ====================================================== */
+
+function gap(n) {
+
+    if(n===0) {
+
+        const answers={
+
+            1:"balance",
+
+            2:"NO",
+
+            3:"TRANSFORMATION"
+
+        };
+
+        return `<span class="gap">
+
+            <span class="gap-number">0</span>
+
+            <strong class="solved-gap">
+                ${answers[currentPart]||""}
+            </strong>
+
+        </span>`;
+
+    }
+
+    const q=Q[n];
+
+    let control;
+
+    if(q.type==="choice") {
+
+        control=`<select
+            class="gap-select"
+            id="q${n}"
+            data-answer="${n}"
+            aria-label="Question ${n}">
+
+            <option value="">Choose</option>
+
+            ${q.options.map((option,i)=>`
+
+                <option value="${LETTERS[i]}"
+                    ${draft.answers[n]===LETTERS[i]?"selected":""}>
+
+                    ${LETTERS[i]}. ${esc(option)}
+
+                </option>
+
+            `).join("")}
+
+        </select>`;
+
+    } else {
+
+        control=`<input
+            class="gap-input"
+            id="q${n}"
+            data-answer="${n}"
+            aria-label="Question ${n}${q.root?", base word "+esc(q.root):""}"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="40"
+            placeholder="________"
+            value="${esc(
+                String(draft.answers[n]||"").toUpperCase()
+            )}">`;
+
+    }
+
+    return `<span class="gap" id="anchor${n}">
+
+        <span class="gap-number">${n}</span>
+
+        ${control}
+
+        ${flag(n)}
+
+    </span>`;
+
+}
+
+function insertGaps(text) {
+
+    return esc(text).replace(
+        /\{\{(\d+)\}\}/g,
+        (_,n)=>gap(Number(n))
+    );
+
+}
+
+function passage(title,paragraphs,intro="") {
+
+    return `<div class="passage">
+
+        <h3>${esc(title)}</h3>
+
+        ${intro?`<p class="passage-intro">${esc(intro)}</p>`:""}
+
+        ${paragraphs.map(p=>`<p>${insertGaps(p)}</p>`).join("")}
+
+    </div>`;
+
+}
+
+function wordFormation() {
+
+    return `<article class="wf-container">
+
+        <div class="wf-header">
+
+            <div>Reading passage</div>
+
+            <div>Base word</div>
+
+        </div>
+
+        <h3 class="wf-title">Modernising a museum</h3>
+
+        ${P3_ROWS.map(row=>{
+
+            if(row.spacer) {
+
+                return `<div class="wf-paragraph-gap"></div>`;
+
+            }
+
+            return `<div class="wf-row">
+
+                <div class="wf-text">
+
+                    ${insertGaps(row.text)}
+
+                </div>
+
+                <div class="wf-root-cell">
+
+                    <strong class="wf-root">
+
+                        ${esc(row.root)}
+
+                    </strong>
+
+                </div>
+
+            </div>`;
+
+        }).join("")}
+
+    </article>`;
+
+}
+
+function choiceCard(n) {
+
+    const q=Q[n];
+
+    return `<article class="question-card" id="anchor${n}">
+
+        <div class="question-top">
+
+            <div class="question-title">
+
+                <span class="question-number">${n}</span>
+
+                ${esc(q.stem)}
+
+            </div>
+
+            ${flag(n)}
+
+        </div>
+
+        ${q.options.map((text,i)=>{
+
+            const letter=LETTERS[i];
+
+            return `<label class="option">
+
+                <input type="radio"
+                    name="question${n}"
+                    data-answer="${n}"
+                    value="${letter}"
+                    ${draft.answers[n]===letter?"checked":""}>
+
+                <span class="option-letter">${letter}.</span>
+
+                <span>${esc(text)}</span>
+
+            </label>`;
+
+        }).join("")}
+
+        <button type="button"
+            class="btn btn-outline"
+            data-clear="${n}"
+            style="font-size:11px;padding:5px 9px">
+
+            Clear answer
+
+        </button>
+
+    </article>`;
+
+}
+
+function matchingCard(n) {
+
+    const q=Q[n];
+
+    return `<article class="question-card" id="anchor${n}">
+
+        <div class="question-top">
+
+            <div class="question-title">
+
+                <span class="question-number">${n}</span>
+
+                ${esc(q.stem)}
+
+            </div>
+
+            ${flag(n)}
+
+        </div>
+
+        <select class="match-select"
+            id="q${n}"
+            data-answer="${n}"
+            aria-label="Question ${n}">
+
+            <option value="">Select an answer</option>
+
+            ${q.options.map((option,i)=>`
+
+                <option value="${LETTERS[i]}"
+                    ${draft.answers[n]===LETTERS[i]?"selected":""}>
+
+                    ${LETTERS[i]} — ${esc(option)}
+
+                </option>
+
+            `).join("")}
+
+        </select>
+
+    </article>`;
+
+}
+
+function transformationCard(n) {
+
+    const q=Q[n];
+
+    return `<article class="question-card" id="anchor${n}">
+
+        <div class="question-top">
+
+            <span class="question-number">${n}</span>
+
+            ${flag(n)}
+
+        </div>
+
+        <p class="transform-original">${esc(q.original)}</p>
+
+        <div class="keyword">
+
+            ${icon("key")}
+
+            ${esc(q.keyword)}
+
+        </div>
+
+        <div class="transform-sentence">${esc(q.before)}</div>
+
+        <input type="text"
+            id="q${n}"
+            class="transform-input"
+            data-answer="${n}"
+            aria-label="Transformation ${n}"
+            maxlength="100"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder="3–6 words, including the key word"
+            value="${esc(
+                String(draft.answers[n]||"").toUpperCase()
+            )}">
+
+        <div class="transform-sentence">${esc(q.after)}</div>
+
+        <div class="word-count" id="words${n}"></div>
+
+    </article>`;
+
+}
+
+function extracts(items,title,intro="") {
+
+    return `<div class="passage">
+
+        <h3>${esc(title)}</h3>
+
+        ${intro?`<p class="passage-intro">${esc(intro)}</p>`:""}
+
+        ${items.map(item=>`
+
+            <article class="extract">
+
+                <span class="extract-label">${item.letter}</span>
+
+                <strong>${esc(item.name)}</strong>
+
+                <p>${esc(item.text)}</p>
+
+            </article>
+
+        `).join("")}
+
+    </div>`;
+
+}
+
+function renderGappedText() {
+
+    let content=`<div class="passage">
+
+        <h3>Stargazing in East Africa</h3>
+
+        <p class="passage-intro">
+
+            Jonathan Ford went to Tanzania on an ‘astro-safari’,
+            which combines animal-watching with looking at the stars.
+
+        </p>`;
+
+    P7_SEGMENTS.forEach((text,index)=>{
+
+        content+=`<p>${esc(text)}</p>`;
+
+        if(index<6) {
+
+            const n=41+index;
+
+            content+=`<div class="gapped-control" id="anchor${n}">
+
+                <strong>GAP ${n}</strong>
+
+                <select class="gap-select"
+                    id="q${n}"
+                    data-answer="${n}"
+                    aria-label="Gap ${n}">
+
+                    <option value="">Choose paragraph</option>
+
+                    ${LETTERS.map(letter=>`
+
+                        <option value="${letter}"
+                            ${draft.answers[n]===letter?"selected":""}>
+
+                            Paragraph ${letter}
+
+                        </option>
+
+                    `).join("")}
+
+                </select>
+
+                ${flag(n)}
+
+            </div>
+
+            <div class="inserted-paragraph"
+                id="inserted${n}" hidden></div>`;
+
+        }
+
+    });
+
+    content+="</div>";
+
+    return `<div class="split">
+
+        <div class="reading-panel">${content}</div>
+
+        <div class="questions-panel">
+
+            <h3>Missing paragraphs</h3>
+
+            <p class="small muted">
+
+                One paragraph will not be used.
+
+            </p>
+
+            ${P7_OPTIONS.map((text,i)=>`
+
+                <article class="paragraph-choice"
+                    id="paragraph${LETTERS[i]}">
+
+                    <span class="extract-label">${LETTERS[i]}</span>
+
+                    <p style="margin:0">${esc(text)}</p>
+
+                </article>
+
+            `).join("")}
+
+        </div>
+
+    </div>`;
+
+}
+
+function updateInsertedParagraphs() {
+
+    numbers(41,46).forEach(n=>{
+
+        const element=$("inserted"+n);
+
+        if(!element) return;
+
+        const letter=draft.answers[n];
+
+        const text=P7_OPTIONS[LETTERS.indexOf(letter)];
+
+        element.textContent=text||"";
+
+        element.hidden=!text;
+
+    });
+
+    LETTERS.forEach(letter=>{
+
+        const card=$("paragraph"+letter);
+
+        if(!card) return;
+
+        const used=numbers(41,46).some(
+            n=>draft.answers[n]===letter
+        );
+
+        card.classList.toggle("used",used);
+
+    });
+
+}
+
+/* ======================================================
+   PART ENGINE
+   ====================================================== */
+
+function renderPart(number,scroll=true) {
+
+    if(finished) return;
+
+    currentPart=Math.max(1,Math.min(8,Number(number)||1));
+
+    const part=PARTS[currentPart-1];
+
+    currentQuestion=part.from;
+
+    if(!draft.visitedParts.includes(currentPart)) {
+
+        draft.visitedParts.push(currentPart);
+
+    }
+
+    $("partHeader").innerHTML=`
+
+        <div class="part-heading">
+
+            <div class="part-number">
+
+                ${String(part.id).padStart(2,"0")}
+
+            </div>
+
+            <div>
+
+                <div class="eyebrow">
+
+                    Questions ${part.from}–${part.to}
+
+                </div>
+
+                <h2>${part.name}</h2>
+
+            </div>
+
+        </div>
+
+        <span class="mark-chip">
+
+            ${part.max} marks
+
+        </span>
+
+    `;
+
+    let body=`<div class="instructions">
+
+        ${icon("info")}
+
+        <div>${INSTRUCTIONS[currentPart]}</div>
+
+    </div>
+
+    <p class="digital-note">
+
+        Digital practice: enter or select your answers directly
+        in the fields provided below.
+
+    </p>`;
+
+    body+=renderExample(currentPart);
+
+    switch(currentPart) {
+
+        case 1:
+
+            body+=passage(
+
+                "Promotion is good for your health",
+
+                P1_TEXT
+
+            );
+
+            break;
+
+        case 2:
+
+            body+=passage("Handwriting",P2_TEXT);
+
+            break;
+
+        case 3:
+
+            body+=wordFormation();
+
+            break;
+
+        case 4:
+
+            body+=`<div class="instructions">
+
+                ${icon("info")}
+
+                <div>
+
+                    Write only the missing words
+                    <strong>IN CAPITAL LETTERS</strong>
+                    on the separate answer sheet.
+
+                </div>
+
+            </div>`;
+
+            body+=numbers(25,30)
+                .map(transformationCard).join("");
+
+            break;
+
+        case 5:
+
+            body+=`<div class="split">
+
+                <div class="reading-panel">
+
+                    ${passage(
+                        "Howard’s Career as a Palaeontologist",
+                        P5_TEXT
+                    )}
+
+                </div>
+
+                <div class="questions-panel">
+
+                    ${numbers(31,36).map(choiceCard).join("")}
+
+                </div>
+
+            </div>`;
+
+            break;
+
+        case 6:
+
+            body+=`<div class="split">
+
+                <div class="reading-panel">
+
+                    ${extracts(
+                        P6_EXTRACTS,
+                        "Sports psychology: a valid discipline?"
+                    )}
+
+                </div>
+
+                <div class="questions-panel">
+
+                    <h3>Which expert</h3>
+
+                    ${numbers(37,40).map(matchingCard).join("")}
+
+                </div>
+
+            </div>`;
+
+            break;
+
+        case 7:
+
+            body+=renderGappedText();
+
+            break;
+
+        case 8:
+
+            body+=`<div class="split">
+
+                <div class="reading-panel">
+
+                    ${extracts(
+
+                        P8_EXTRACTS,
+
+                        "A scientific view of modern art",
+
+                        "Kat Austen investigates scientific research on modern art and why we appreciate it"
+
+                    )}
+
+                </div>
+
+                <div class="questions-panel">
+
+                    <h3>In which section does the writer...</h3>
+
+                    ${numbers(47,56).map(matchingCard).join("")}
+
+                </div>
+
+            </div>`;
+
+            break;
+
+    }
+
+    $("partContent").innerHTML=body;
+
+    $("previousBtn").disabled=currentPart===1;
+
+    $("nextBtn").hidden=currentPart===8;
+
+    $("finalBtn").hidden=currentPart!==8;
+
+    $("partCounter").textContent=`Part ${currentPart} of 8`;
+
+    if(currentPart===4) {
+
+        numbers(25,30).forEach(updateWordCount);
+
+    }
+
+    if(currentPart===7) {
+
+        updateInsertedParagraphs();
+
+    }
+
+    updateProgress();
+
+    queueSave();
+
+    if(scroll) {
+
+        $("partTabs").scrollIntoView({
+
+            behavior:"smooth",
+
+            block:"start"
+
+        });
+
+    }
+
+}
+
+function updateWordCount(n) {
+
+    const element=$("words"+n);
+
+    if(!element) return;
+
+    const value=countWords(draft.answers[n]);
+
+    element.textContent=`${value} words · Required: 3–6`;
+
+    element.classList.toggle(
+
+        "invalid",
+
+        value>0&&(value<3||value>6)
+
+    );
+
+}
+
+/* ======================================================
+   QUESTION NAVIGATION
+   ====================================================== */
+
+function updateProgress() {
+
+    const count=answeredCount();
+
+    $("answeredValue").textContent=`${count}/56`;
+
+    $("partValue").textContent=`${currentPart}/8`;
+
+    $("flaggedValue").textContent=draft.flagged.length;
+
+    $("topProgress").style.width=`${count/56*100}%`;
+
+    $("partTabs").innerHTML=PARTS.map(part=>{
+
+        const qs=numbers(part.from,part.to);
+
+        const total=qs.filter(answered).length;
+
+        return `<button type="button"
+            data-part="${part.id}"
+            class="part-tab
+            ${currentPart===part.id?"active":""}
+            ${total===qs.length?"finished":""}">
+
+            <strong>Part ${part.id}</strong>
+
+            <span>${part.short}</span>
+
+            <span>${total}/${qs.length}</span>
+
+        </button>`;
+
+    }).join("");
+
+    $("questionMap").innerHTML=PARTS.map(part=>{
+
+        const qs=numbers(part.from,part.to);
+
+        return `<div class="map-group">
+
+            <div class="map-label">
+
+                <span>PART ${part.id}</span>
+
+                <span>${qs.filter(answered).length}/${qs.length}</span>
+
+            </div>
+
+            <div class="map-grid">
+
+                ${qs.map(n=>`
+
+                    <button type="button"
+                        data-jump="${n}"
+                        aria-label="Go to question ${n}"
+                        class="qnav
+                        ${answered(n)?"answered":""}
+                        ${draft.flagged.includes(n)?"flagged":""}
+                        ${currentQuestion===n?"current":""}">
+
+                        ${n}
+
+                    </button>
+
+                `).join("")}
+
+            </div>
+
+        </div>`;
+
+    }).join("");
+
+}
+
+function jumpTo(n) {
+
+    const part=getPart(n);
+
+    if(!part) return;
+
+    if(currentPart!==part.id) {
+
+        renderPart(part.id,false);
+
+    }
+
+    currentQuestion=n;
+
+    updateProgress();
+
+    const element=$("anchor"+n);
+
+    if(element) {
+
+        element.scrollIntoView({
+
+            behavior:"smooth",
+
+            block:"center"
+
+        });
+
+        const field=element.querySelector("input,select");
+
+        if(field) field.focus({preventScroll:true});
+
+    }
+
+}
+
+/* ======================================================
+   EVALUATION ENGINE
+   ====================================================== */
+
+function maximumFor(n) {
+
+    return [4,5,6,7].includes(getPart(n).id)?2:1;
+
+}
+
+function transformationMark(q,value) {
+
+    const answer=normalize(value);
+
+    const words=countWords(answer);
+
+    if(!answer) {
+
+        return {
+
+            mark:0,
+
+            note:"No answer was submitted."
+
+        };
+
+    }
+
+    if(words<3||words>6) {
+
+        return {
+
+            mark:0,
+
+            note:"The answer does not satisfy the three-to-six-word requirement."
+
+        };
+
+    }
+
+    const variants=q.variants.map(
+
+        variant=>variant.split("|").map(normalize)
+
+    );
+
+    const exact=variants.find(
+
+        ([left,right])=>answer===`${left} ${right}`
+
+    );
+
+    if(exact) {
+
+        return {
+
+            mark:2,
+
+            note:"Both scoring components match an accepted answer.",
+
+            components:exact
+
+        };
+
+    }
+
+    const tokens=answer.split(" ");
+
+    let best=0;
+
+    let bestNote="";
+
+    for(let i=1;i<tokens.length;i++) {
+
+        const left=tokens.slice(0,i).join(" ");
+
+        const right=tokens.slice(i).join(" ");
+
+        const first=variants.some(v=>v[0]===left);
+
+        const second=variants.some(v=>v[1]===right);
+
+        const total=Number(first)+Number(second);
+
+        if(total>best) {
+
+            best=total;
+
+            bestNote=first
+
+                ?`The first scoring component, "${left}", matches an accepted segment. The remaining component does not complete an accepted transformation.`
+
+                :`The second scoring component, "${right}", matches an accepted segment. The first component requires correction.`;
+
+        }
+
+    }
+
+    if(best>0) {
+
+        return {
+
+            mark:1,
+
+            note:bestNote
+
+        };
+
+    }
+
+    return {
+
+        mark:0,
+
+        note:"Neither complete scoring component matches an accepted segment. Compare the grammatical construction, key word and meaning with the accepted answers."
+
+    };
+
+}
+
+function gradeQuestion(n,answer) {
+
+    const q=Q[n];
+
+    const max=maximumFor(n);
+
+    const value=normalize(answer);
+
+    let mark=0;
+
+    let note="";
+
+    if(q.type==="choice") {
+
+        mark=value===q.key?max:0;
+
+    } else if(q.type==="open") {
+
+        mark=q.keys.includes(value)?1:0;
+
+        if(value&&value.split(/\s+/).length!==1) {
+
+            mark=0;
+
+            note="Only one word is permitted in this part.";
+
+        }
+
+    } else {
+
+        const result=transformationMark(q,value);
+
+        mark=result.mark;
+
+        note=result.note;
+
+    }
+
+    return {
+
+        n,
+
+        part:getPart(n).id,
+
+        answer:String(answer||""),
+
+        mark,
+
+        max,
+
+        status:!value
+
+            ?"unanswered"
+
+            :mark===max
+
+                ?"correct"
+
+                :mark>0
+
+                    ?"partial"
+
+                    :"incorrect",
+
+        note
+
+    };
+
+}
+
+function calculateResult() {
+
+    const items=numbers(1,56).map(
+
+        n=>gradeQuestion(n,draft.answers[n])
+
+    );
+
+    const partScores={};
+
+    PARTS.forEach(part=>{
+
+        partScores["p"+part.id]=items
+
+            .filter(item=>item.part===part.id)
+
+            .reduce((sum,item)=>sum+item.mark,0);
+
+    });
+
+    const readingScore=[1,5,6,7,8].reduce(
+
+        (sum,n)=>sum+partScores["p"+n],
+
+        0
+
+    );
+
+    const useOfEnglishScore=[2,3,4].reduce(
+
+        (sum,n)=>sum+partScores["p"+n],
+
+        0
+
+    );
+
+    return {
+
+        completed:true,
+
+        mockId:1,
+
+        score:readingScore+useOfEnglishScore,
+
+        maxScore:78,
+
+        readingScore,
+
+        useOfEnglishScore,
+
+        readingTargetAchieved:readingScore>=READING_TARGET,
+
+        useOfEnglishTargetAchieved:useOfEnglishScore>=UOE_TARGET,
+
+        elapsedSeconds:elapsedSeconds(),
+
+        submittedAt:new Date().toISOString(),
+
+        answers:{...draft.answers},
+
+        partScores,
+
+        items
+
+    };
+
+}
+
+/* ======================================================
+   SUBMISSION
+   ====================================================== */
+
+function requestSubmit() {
+
+    if(finished) return;
+
+    const count=answeredCount();
+
+    const missing=PARTS.filter(
+
+        part=>!draft.visitedParts.includes(part.id)
+
+    );
+
+    if(missing.length) {
+
+        $("submitSummary").textContent=
+
+            `Please visit all eight parts before submitting. You have ${missing.length} unvisited part(s).`;
+
+        $("confirmSubmit").disabled=true;
+
+    } else {
+
+        $("confirmSubmit").disabled=false;
+
+        $("submitSummary").textContent=
+
+            `You have answered ${count} of 56 questions. `+
+
+            (count<56
+
+                ?`${56-count} unanswered question(s) will receive zero marks. `
+
+                :"All questions have been answered. "
+
+            )+
+
+            `${draft.flagged.length} question(s) are marked for review.`;
+
+    }
+
+    $("submitDialog").showModal();
+
+}
+
+function submitPractice() {
+
+    if(finished) return;
+
+    if(PARTS.some(part=>!draft.visitedParts.includes(part.id))) {
+
+        return;
+
+    }
+
+    $("submitDialog").close();
+
+    pauseClock();
+
+    clearTimeout(saveTimeout);
+
+    latestResult=calculateResult();
+
+    finished=true;
+
+    record.attempts.push(latestResult);
+
+    record.draft=null;
+
+    const saved=saveStorage();
+
+    renderResults(latestResult);
+
+    if(!saved) {
+
+        const warning=document.createElement("div");
+
+        warning.className="notice";
+
+        warning.textContent=
+
+            "Your result could not be saved. Print this report before leaving. The next mock may remain locked.";
+
+        $("resultsView").prepend(warning);
+
+    }
+
+}
+
+/* ======================================================
+   CAE PERFORMANCE CALCULATOR
+   ====================================================== */
+
+function scoreForPart(result,n) {
+
+    const part=PARTS.find(p=>p.id===n);
+
+    return Math.max(
+
+        0,
+
+        Math.min(
+
+            part.max,
+
+            Number(result.partScores["p"+n])||0
+
+        )
+
+    );
+
+}
+
+function calculatorSection(title,partIds,result,max,target) {
+
+    const total=partIds.reduce(
+
+        (sum,n)=>sum+scoreForPart(result,n),
+
+        0
+
+    );
+
+    const passed=total>=target;
+
+    const state=passed?"pass":"fail";
+
+    const percent=total/max*100;
+
+    const targetPosition=target/max*100;
+
+    return `<section class="calc-section">
+
+        <div class="calc-title">
+
+            <h3>${title}</h3>
+
+            <span class="target-badge ${state}">
+
+                ${icon(passed?"check-circle":"info")}
+
+                ${passed?"TARGET ACHIEVED":"TARGET NOT ACHIEVED"}
+
+            </span>
+
+        </div>
+
+        <div class="calc-table-wrap">
+
+            <table class="calc-table">
+
+                <thead>
+
+                    <tr>
+
+                        ${partIds.map(n=>{
+
+                            const part=PARTS.find(p=>p.id===n);
+
+                            const count=part.to-part.from+1;
+
+                            return `<th scope="col">
+
+                                Part ${n}
+
+                                <span>
+
+                                    ${part.max===count
+                                        ?part.max
+                                        :`${count} × 2`
+                                    } marks
+
+                                </span>
+
+                            </th>`;
+
+                        }).join("")}
+
+                        <th scope="col">
+
+                            TOTAL
+
+                            <span>${max} marks</span>
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        ${partIds.map(n=>`
+
+                            <td>
+
+                                ${scoreForPart(result,n)}/${
+                                    PARTS.find(p=>p.id===n).max
+                                }
+
+                            </td>
+
+                        `).join("")}
+
+                        <td class="${state}">
+
+                            ${total}/${max}
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="calc-caption">
+
+            <span>
+
+                Minimum practice target:
+
+                <strong>${target}/${max}</strong>
+
+            </span>
+
+            <strong style="color:var(--${passed?"success":"danger"})">
+
+                ${passed
+
+                    ?`Target achieved · ${Math.round(percent)}%`
+
+                    :`${target-total} additional mark${target-total===1?"":"s"} needed`
+
+                }
+
+            </strong>
+
+        </div>
+
+        <div class="target-track">
+
+            <div class="target-fill ${state}"
+                style="width:${percent}%"></div>
+
+            <div class="target-marker"
+                style="left:${targetPosition}%"></div>
+
+        </div>
+
+        <div class="target-scale">
+
+            <span>0</span>
+
+            <span class="middle"
+                style="left:${targetPosition}%">
+
+                Target: ${target}
+
+            </span>
+
+            <span>${max}</span>
+
+        </div>
+
+    </section>`;
+
+}
+
+function renderCalculator(result) {
+
+    const reading=result.readingScore;
+
+    const uoe=result.useOfEnglishScore;
+
+    const readingPassed=reading>=READING_TARGET;
+
+    const uoePassed=uoe>=UOE_TARGET;
+
+    const both=readingPassed&&uoePassed;
+
+    let message;
+
+    if(both) {
+
+        message="You have achieved both practice targets. Review your feedback to consolidate your C1 skills.";
+
+    } else if(readingPassed) {
+
+        message="Your Reading target has been achieved. Focus on Parts 2, 3 and 4 to strengthen your Use of English.";
+
+    } else if(uoePassed) {
+
+        message="Your Use of English target has been achieved. Focus on reading comprehension, lexical precision, inference and textual cohesion.";
+
+    } else {
+
+        message="Neither practice target has been achieved yet. Review the detailed feedback and identify the areas that need further development.";
+
+    }
+
+    $("calculatorMount").innerHTML=`
+
+        <article class="calculator">
+
+            <div class="calculator-heading">
+
+                <div class="calculator-icon">
+
+                    ${icon("calculator")}
+
+                </div>
+
+                <div>
+
+                    <div class="eyebrow">
+
+                        C1 Advanced · Score Analysis
+
+                    </div>
+
+                    <h2>CAE Performance Calculator</h2>
+
+                    <p>
+
+                        Individual Reading and Use of English results.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="calculator-content">
+
+                ${calculatorSection(
+
+                    "READING",
+
+                    [1,5,6,7,8],
+
+                    result,
+
+                    50,
+
+                    READING_TARGET
+
+                )}
+
+                ${calculatorSection(
+
+                    "USE OF ENGLISH",
+
+                    [2,3,4],
+
+                    result,
+
+                    28,
+
+                    UOE_TARGET
+
+                )}
+
+                <div class="calc-summary ${both?"pass":""}">
+
+                    <div class="calculator-icon">
+
+                        ${icon(both?"check-circle":"target")}
+
+                    </div>
+
+                    <div>
+
+                        <div class="eyebrow">Practice performance</div>
+
+                        <h3>
+
+                            ${both
+
+                                ?"Both practice targets achieved"
+
+                                :"Further practice recommended"
+
+                            }
+
+                        </h3>
+
+                        <p>${esc(message)}</p>
+
+                        <p style="margin-top:10px">
+
+                            <strong>Total raw marks:</strong>
+
+                            ${result.score}/78
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <p class="calc-disclaimer">
+
+                    Practice reference targets: Reading 32/50 and
+                    Use of English 16/28. These are raw practice marks
+                    and reference thresholds, not official Cambridge
+                    English Scale scores or a certification decision
+                    for the complete C1 Advanced examination.
+
+                </p>
+
+            </div>
+
+        </article>
+
+    `;
+
+}
+
+/* ======================================================
+   DETAILED FEEDBACK
+   ====================================================== */
+
+function correctAnswerText(q) {
+
+    if(q.type==="choice") {
+
+        return `${q.key}. ${q.options[LETTERS.indexOf(q.key)]}`;
+
+    }
+
+    if(q.type==="open") {
+
+        return q.keys.join(" / ");
+
+    }
+
+    return q.variants.map(
+
+        variant=>variant.replace("|"," ")
+
+    ).join(" / ");
+
+}
+
+function studentAnswerText(q,answer) {
+
+    if(!normalize(answer)) return "Not answered";
+
+    if(q.type==="choice") {
+
+        const letter=normalize(answer);
+
+        const option=q.options[LETTERS.indexOf(letter)];
+
+        return option?`${letter}. ${option}`:answer;
+
+    }
+
+    return String(answer).toUpperCase();
+
+}
+
+function feedbackContext(q) {
+
+    if(q.type==="transform") {
+
+        return `<div class="feedback-context">
+
+            <p>${esc(q.original)}</p>
+
+            <div class="keyword">
+
+                ${icon("key")} ${esc(q.keyword)}
+
+            </div>
+
+            <p>
+
+                ${esc(q.before)}
+
+                ____________________
+
+                ${esc(q.after)}
+
+            </p>
+
+        </div>`;
+
+    }
+
+    let prefix="";
+
+    if(q.n>=37&&q.n<=40) {
+
+        prefix="Which expert ";
+
+    }
+
+    if(q.n>=47&&q.n<=56) {
+
+        prefix="In which section does the writer ";
+
+    }
+
+    return `<p class="feedback-context">
+
+        ${esc(prefix+q.stem)}
+
+    </p>`;
+
+}
+
+function renderFeedbackCard(item) {
+
+    const q=Q[item.n];
+
+    const labels={
+
+        correct:"Correct",
+
+        incorrect:"Incorrect",
+
+        partial:"Partially correct",
+
+        unanswered:"Unanswered"
+
+    };
+
+    let alternativeAnalysis="";
+
+    if(q.type==="choice") {
+
+        alternativeAnalysis=`
+
+            <div class="explanation">
+
+                <h4>Analysis of every option</h4>
+
+                ${q.options.map((option,index)=>{
+
+                    const letter=LETTERS[index];
+
+                    return `<div class="distractor
+                        ${letter===q.key?"correct-option":""}">
+
+                        <span class="distractor-letter">
+
+                            ${letter}
+
+                        </span>
+
+                        <div>
+
+                            <strong>${esc(option)}</strong>
+
+                            <br>
+
+                            ${esc(q.reasons[index])}
+
+                        </div>
+
+                    </div>`;
+
+                }).join("")}
+
+            </div>
+
+        `;
+
+    } else if(q.type==="transform") {
+
+        const segments=q.variants[0].split("|");
+
+        alternativeAnalysis=`
+
+            <div class="explanation">
+
+                <h4>Scoring components</h4>
+
+                <p>
+
+                    <strong>Component 1:</strong>
+
+                    ${esc(segments[0])}
+
+                </p>
+
+                <p>
+
+                    <strong>Component 2:</strong>
+
+                    ${esc(segments[1])}
+
+                </p>
+
+                <p class="small muted">
+
+                    Other accepted variants may use different
+                    valid scoring components.
+
+                </p>
+
+            </div>
+
+        `;
+
+    } else if(item.status==="incorrect") {
+
+        alternativeAnalysis=`
+
+            <div class="explanation">
+
+                <h4>Why your response was not accepted</h4>
+
+                Your response,
+
+                <strong>${esc(item.answer.toUpperCase())}</strong>,
+
+                does not match an accepted answer in the supplied key.
+                Compare its grammatical function, word form, spelling
+                and contextual meaning with the explanation above.
+
+            </div>
+
+        `;
+
+    }
+
+    const answerClass=item.status==="correct"
+
+        ?"right"
+
+        :item.status==="incorrect"
+
+            ?"wrong"
+
+            :item.status==="partial"
+
+                ?"partial-answer"
+
+                :"";
+
+    return `<article class="feedback-card ${item.status}">
+
+        <div class="feedback-head">
+
+            <strong>
+
+                Question ${item.n} · Part ${item.part}
+
+            </strong>
+
+            <span class="feedback-status">
+
+                ${labels[item.status].toUpperCase()}
+
+                · ${item.mark}/${item.max}
+
+            </span>
+
+        </div>
+
+        <div class="feedback-body">
+
+            ${feedbackContext(q)}
+
+            <div class="answer-comparison">
+
+                <div class="answer-box ${answerClass}">
+
+                    <label>Your answer</label>
+
+                    <strong>
+
+                        ${esc(studentAnswerText(q,item.answer))}
+
+                    </strong>
+
+                </div>
+
+                <div class="answer-box right">
+
+                    <label>Accepted answer(s)</label>
+
+                    <strong>
+
+                        ${esc(correctAnswerText(q))}
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <div class="explanation">
+
+                <h4>Why the correct answer works</h4>
+
+                ${esc(q.why)}
+
+            </div>
+
+            ${item.note?`
+
+                <div class="explanation">
+
+                    <h4>Scoring explanation</h4>
+
+                    ${esc(item.note)}
+
+                </div>
+
+            `:""}
+
+            ${q.evidence?`
+
+                <div class="evidence">
+
+                    <strong>Textual evidence</strong>
+
+                    <br>
+
+                    “${esc(q.evidence)}”
+
+                </div>
+
+            `:""}
+
+            ${alternativeAnalysis}
+
+            <div class="spanish-support">
+
+                <strong>Spanish support:</strong>
+
+                ${esc(q.es)}
+
+            </div>
+
+        </div>
+
+    </article>`;
+
+}
+
+function renderFeedback(filter="all") {
+
+    feedbackFilter=filter;
+
+    if(!latestResult) return;
+
+    let html="";
+
+    PARTS.forEach(part=>{
+
+        const items=latestResult.items.filter(
+
+            item=>item.part===part.id&&
+
+            (filter==="all"||item.status===filter)
+
+        );
+
+        if(!items.length) return;
+
+        html+=`<h3 class="feedback-part-title">
+
+            ${icon("book")}
+
+            Part ${part.id} · ${part.name}
+
+        </h3>`;
+
+        html+=items.map(renderFeedbackCard).join("");
+
+    });
+
+    $("feedbackContainer").innerHTML=
+
+        html||`<p class="muted">No answers in this category.</p>`;
+
+    document.querySelectorAll("[data-filter]").forEach(button=>{
+
+        button.classList.toggle(
+
+            "active",
+
+            button.dataset.filter===filter
+
+        );
+
+    });
+
+}
+
+function renderResults(result) {
+
+    finished=true;
+
+    latestResult=result;
+
+    if(!Array.isArray(result.items)) {
+
+        result.items=numbers(1,56).map(
+
+            n=>gradeQuestion(n,result.answers?.[n])
+
+        );
+
+    }
+
+    $("examView").hidden=true;
+
+    $("resultsView").hidden=false;
+
+    $("timer").textContent=formatTime(result.elapsedSeconds);
+
+    $("topProgress").style.width="100%";
+
+    $("resultStudent").textContent=
+
+        `${profile.firstName} ${profile.lastName}`;
+
+    const percentage=Math.round(result.score/78*100);
+
+    $("resultPercent").textContent=`${percentage}%`;
+
+    $("resultCircle").setAttribute(
+
+        "stroke-dashoffset",
+
+        2*Math.PI*64*(1-result.score/78)
+
+    );
+
+    $("resultMetrics").innerHTML=[
+
+        ["Total raw score",`${result.score}/78`],
+
+        ["Reading",`${result.readingScore}/50`],
+
+        ["Use of English",`${result.useOfEnglishScore}/28`],
+
+        ["Elapsed time",formatTime(result.elapsedSeconds)]
+
+    ].map(([label,value])=>`
+
+        <div class="result-metric">
+
+            <span>${esc(label)}</span>
+
+            <strong>${esc(value)}</strong>
+
+        </div>
+
+    `).join("");
+
+    renderCalculator(result);
+
+    $("partScores").innerHTML=PARTS.map(part=>{
+
+        const marks=scoreForPart(result,part.id);
+
+        return `<div class="score-row">
+
+            <span>
+
+                <strong>Part ${part.id}</strong>
+
+                <br>
+
+                ${esc(part.short)}
+
+            </span>
+
+            <div class="score-track">
+
+                <div class="score-fill"
+                    style="width:${marks/part.max*100}%">
+
+                </div>
+
+            </div>
+
+            <strong>${marks}/${part.max}</strong>
+
+        </div>`;
+
+    }).join("");
+
+    renderFeedback("all");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+/* ======================================================
+   RETAKE AND RESUME
+   ====================================================== */
+
+function beginAttempt(fresh=false) {
+
+    clearTimeout(saveTimeout);
+
+    clearInterval(timerInterval);
+
+    finished=false;
+
+    latestResult=null;
+
+    if(fresh||!record.draft||record.draft.completed) {
+
+        draft=newDraft();
+
+    } else {
+
+        draft={...newDraft(),...record.draft};
+
+        if(!draft.answers||typeof draft.answers!=="object") {
+
+            draft.answers={};
+
+        }
+
+        if(!Array.isArray(draft.flagged)) {
+
+            draft.flagged=[];
+
+        }
+
+        if(!Array.isArray(draft.visitedParts)) {
+
+            draft.visitedParts=[1];
+
+        }
+
+    }
+
+    for(const [n,value] of Object.entries(draft.answers)) {
+
+        if(Q[n]&&Q[n].type!=="choice") {
+
+            draft.answers[n]=String(value).toUpperCase();
+
+        }
+
+    }
+
+    record.draft=draft;
+
+    timerBase=Math.max(0,Number(draft.elapsedSeconds)||0);
+
+    activeSince=null;
+
+    $("resultsView").hidden=true;
+
+    $("examView").hidden=false;
+
+    $("studentName").textContent=
+
+        `${profile.firstName} ${profile.lastName}`;
+
+    renderPart(draft.currentPart||1,false);
+
+    startClock();
+
+    saveDraft();
+
+    window.scrollTo({top:0,behavior:"auto"});
+
+}
+
+/* ======================================================
+   EVENT HANDLERS
+   ====================================================== */
+
+document.addEventListener("input",event=>{
+
+    const field=event.target;
+
+    if(!field.matches('input[type="text"][data-answer]')) {
+
+        return;
+
+    }
+
+    const start=field.selectionStart;
+
+    const end=field.selectionEnd;
+
+    field.value=field.value.toUpperCase();
+
+    try {
+
+        field.setSelectionRange(start,end);
+
+    } catch(error) {}
+
+    setAnswer(Number(field.dataset.answer),field.value);
+
+});
+
+document.addEventListener("change",event=>{
+
+    const field=event.target;
+
+    if(field.matches("select[data-answer],input[type=radio][data-answer]")) {
+
+        setAnswer(Number(field.dataset.answer),field.value);
+
+    }
+
+});
+
+document.addEventListener("click",event=>{
+
+    const part=event.target.closest("[data-part]");
+
+    if(part) {
+
+        renderPart(Number(part.dataset.part));
+
+        return;
+
+    }
+
+    const jump=event.target.closest("[data-jump]");
+
+    if(jump) {
+
+        jumpTo(Number(jump.dataset.jump));
+
+        return;
+
+    }
+
+    const marker=event.target.closest("[data-flag]");
+
+    if(marker) {
+
+        toggleFlag(Number(marker.dataset.flag));
+
+        return;
+
+    }
+
+    const clear=event.target.closest("[data-clear]");
+
+    if(clear) {
+
+        const n=Number(clear.dataset.clear);
+
+        setAnswer(n,"");
+
+        document.querySelectorAll(`[name="question${n}"]`)
+
+            .forEach(field=>field.checked=false);
+
+        return;
+
+    }
+
+    const filter=event.target.closest("[data-filter]");
+
+    if(filter) {
+
+        renderFeedback(filter.dataset.filter);
+
+    }
+
+});
+
+$("previousBtn").addEventListener("click",()=>{
+
+    if(currentPart>1) renderPart(currentPart-1);
+
+});
+
+$("nextBtn").addEventListener("click",()=>{
+
+    if(currentPart<8) renderPart(currentPart+1);
+
+});
+
+$("submitBtn").addEventListener("click",requestSubmit);
+
+$("finalBtn").addEventListener("click",requestSubmit);
+
+$("cancelSubmit").addEventListener("click",()=>{
+
+    $("submitDialog").close();
+
+});
+
+$("confirmSubmit").addEventListener("click",submitPractice);
+
+$("retakeBtn").addEventListener("click",()=>{
+
+    if(confirm(
+
+        "Start a new attempt? Your previous results will be preserved."
+
+    )) {
+
+        beginAttempt(true);
+
+    }
+
+});
+
+$("printBtn").addEventListener("click",()=>{
+
+    const oldFilter=feedbackFilter;
+
+    renderFeedback("all");
+
+    window.print();
+
+    renderFeedback(oldFilter);
+
+});
+
+document.addEventListener("visibilitychange",()=>{
+
+    if(finished||!draft) return;
+
+    if(document.hidden) {
+
+        pauseClock();
+
+        saveDraft();
+
+    } else {
+
+        startClock();
+
+    }
+
+});
+
+window.addEventListener("pagehide",()=>{
+
+    if(!finished&&draft) {
+
+        pauseClock();
+
+        saveDraft();
+
+    }
+
+});
+
+window.addEventListener("pageshow",event=>{
+
+    if(event.persisted&&!finished&&draft) {
+
+        startClock();
+
+    }
+
+});
+
+$("returnLink").addEventListener("click",event=>{
+
+    if(!finished&&draft) {
+
+        const saved=saveDraft();
+
+        if(!saved&&!confirm(
+
+            "Your progress could not be saved. Leave anyway?"
+
+        )) {
+
+            event.preventDefault();
+
+        }
+
+    }
+
+});
+
+setInterval(()=>{
+
+    if(!finished&&draft) saveDraft();
+
+},10000);
+
+/* ======================================================
+   ACADEMIC AND TECHNICAL VALIDATION
+   ====================================================== */
+
+function validateDatabase() {
+
+    const expectedChoiceKeys={
+
+        1:"D",2:"B",3:"B",4:"C",
+
+        5:"A",6:"C",7:"A",8:"B",
+
+        31:"B",32:"A",33:"C",34:"D",
+
+        35:"B",36:"A",
+
+        37:"C",38:"D",39:"A",40:"A",
+
+        41:"E",42:"A",43:"C",
+
+        44:"D",45:"F",46:"B",
+
+        47:"C",48:"A",49:"D",50:"C",
+
+        51:"B",52:"D",53:"A",
+
+        54:"C",55:"B",56:"C"
+
+    };
+
+    const expectedOpenKeys={
+
+        9:["WHEN","WHERE"],
+
+        10:["AT"],
+
+        11:["BEING"],
+
+        12:["WHICH"],
+
+        13:["IN","INTO"],
+
+        14:["ONE"],
+
+        15:["FAR"],
+
+        16:["SOMETHING"],
+
+        17:["INNOVATIVE"],
+
+        18:["OUTSTANDING"],
+
+        19:["CIVILISATIONS","CIVILIZATIONS"],
+
+        20:["SIGNIFICANT"],
+
+        21:["UNDERGONE"],
+
+        22:["ENABLES"],
+
+        23:["ACCESSIBLE"],
+
+        24:["CONGRATULATIONS"]
+
+    };
+
+    let maximum=0;
+
+    for(let n=1;n<=56;n++) {
+
+        const q=Q[n];
+
+        if(!q) {
+
+            throw new Error(`Missing question ${n}`);
+
+        }
+
+        maximum+=maximumFor(n);
+
+        if(!q.why||!q.es) {
+
+            throw new Error(`Missing feedback for question ${n}`);
+
+        }
+
+        if(q.type==="choice") {
+
+            const expectedLength=n>=41&&n<=46?7:4;
+
+            if(q.options.length!==expectedLength) {
+
+                throw new Error(`Invalid option count in question ${n}`);
+
+            }
+
+            if(new Set(q.options).size!==q.options.length) {
+
+                throw new Error(`Duplicate options in question ${n}`);
+
+            }
+
+            if(q.key!==expectedChoiceKeys[n]) {
+
+                throw new Error(`Incorrect answer key in question ${n}`);
+
+            }
+
+            if(q.reasons.length!==q.options.length) {
+
+                throw new Error(`Incomplete distractor feedback in question ${n}`);
+
+            }
+
+        }
+
+        if(q.type==="open") {
+
+            if(!q.keys.length||q.keys.some(key=>countWords(key)!==1)) {
+
+                throw new Error(`Invalid open answer in question ${n}`);
+
+            }
+
+            if(JSON.stringify(q.keys)!==JSON.stringify(expectedOpenKeys[n])) {
+
+                throw new Error(`Open answer mismatch in question ${n}`);
+
+            }
+
+        }
+
+        if(q.type==="transform") {
+
+            if(!q.variants.length) {
+
+                throw new Error(`Missing transformation answers in question ${n}`);
+
+            }
+
+            q.variants.forEach(variant=>{
+
+                if(variant.split("|").length!==2) {
+
+                    throw new Error(`Invalid scoring segments in question ${n}`);
+
+                }
+
+                const answer=variant.replace("|"," ");
+
+                const words=countWords(answer);
+
+                if(words<3||words>6) {
+
+                    throw new Error(`Invalid word count in question ${n}`);
+
+                }
+
+                if(!normalize(answer).split(" ").includes(q.keyword)) {
+
+                    throw new Error(`Missing key word in question ${n}`);
+
+                }
+
+                if(transformationMark(q,answer).mark!==2) {
+
+                    throw new Error(`Transformation scoring error in question ${n}`);
+
+                }
+
+            });
+
+        }
+
+    }
+
+    if(Object.keys(Q).length!==56) {
+
+        throw new Error("Invalid question count.");
+
+    }
+
+    if(maximum!==78) {
+
+        throw new Error("Invalid total marks.");
+
+    }
+
+    if(new Set(numbers(41,46).map(n=>Q[n].key)).size!==6) {
+
+        throw new Error("Duplicate correct paragraphs.");
+
+    }
+
+    const readingMax=[1,5,6,7,8].reduce(
+
+        (sum,n)=>sum+PARTS.find(p=>p.id===n).max,
+
+        0
+
+    );
+
+    const uoeMax=[2,3,4].reduce(
+
+        (sum,n)=>sum+PARTS.find(p=>p.id===n).max,
+
+        0
+
+    );
+
+    if(readingMax!==50||uoeMax!==28) {
+
+        throw new Error("Invalid Reading or Use of English total.");
+
+    }
+
+    /* Verify that every accepted answer achieves full marks. */
+
+    let perfectScore=0;
+
+    for(let n=1;n<=56;n++) {
+
+        const q=Q[n];
+
+        const answer=q.type==="choice"
+
+            ?q.key
+
+            :q.type==="open"
+
+                ?q.keys[0]
+
+                :q.variants[0].replace("|"," ");
+
+        perfectScore+=gradeQuestion(n,answer).mark;
+
+    }
+
+    if(perfectScore!==78) {
+
+        throw new Error("Perfect-score validation failed.");
+
+    }
+
+    console.info(
+
+        "JM ELT Solutions: 56 questions, 8 parts, 78 marks, Reading 50 and Use of English 28 validated."
+
+    );
+
+}
+
+/* ======================================================
+   INITIALIZATION
+   ====================================================== */
+
+function initialize() {
+
+    try {
+
+        validateDatabase();
+
+    } catch(error) {
+
+        console.error(error);
+
+        $("accessError").hidden=false;
+
+        $("accessError").textContent=
+
+            "The practice database could not be validated: "+error.message;
+
+        return;
+
+    }
+
+    if(!loadStorage()) return;
+
+    if(record.draft&&!record.draft.completed) {
+
+        beginAttempt(false);
+
+    } else if(record.attempts.length) {
+
+        const last=record.attempts[record.attempts.length-1];
+
+        if(last.completed) {
+
+            renderResults(last);
+
+        } else {
+
+            beginAttempt(true);
+
+        }
+
+    } else {
+
+        beginAttempt(true);
+
+    }
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
